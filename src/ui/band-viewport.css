@@ -221,3 +221,13 @@ body.pqvBandViewport .pqLauncher .pqLauncherLabel{font-size:12px!important;font-
  #controlPanel .pqBandPlugin .pqLineTabs:has(>button:nth-child(4)){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
  #controlPanel .pqBandPlugin .pqLineTabs button{white-space:normal;overflow-wrap:normal;word-break:normal;text-wrap:balance}
 }
+
+/* Keep series-management commands legible at narrow phone widths. */
+@container(max-width:225px){
+ #controlPanel .pqBandPlugin .mgrRow button{
+  padding-inline:2px!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;
+ }
+}
+@container(max-width:12.5em){
+ #controlPanel .pqBandPlugin .mgrRow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
