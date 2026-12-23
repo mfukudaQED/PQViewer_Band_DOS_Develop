@@ -1,0 +1,223 @@
+/* SPDX-License-Identifier: MPL-2.0 — shared 2D viewport layout adapted to the Line canvas. */
+:root{
+  --pqv-ui-ink:#19172c;--pqv-ui-text:#19172c;--pqv-ui-line:#d6d7e9;
+  --pqv-ui-soft:#f2ecff;--pqv-ui-active-bg:#f2eaff;--pqv-ui-accent:#7226dc;
+  --pqv-ui-muted:#776e89;--pqv-ui-surface:#fff;--pqv-theme-panel:#fcfcff;
+}
+body.pqvLineViewport{margin:10px 12px 12px 16px;color:var(--pqv-ui-ink);min-width:0}
+body.pqvLineViewport #appTitle{display:none}
+body.pqvLineViewport #titleRow{height:36px;min-height:36px;display:flex;align-items:center;justify-content:flex-end;gap:7px;margin:0 0 6px;position:relative}
+#titleRow #headerActions{display:flex;align-items:center;gap:7px;margin-left:auto}
+#titleRow .pqcaPanelIconBtn{display:inline-grid;place-items:center;box-sizing:border-box;width:36px;height:36px;flex:none;padding:0;border-radius:9px;background:#fff;border:1px solid #aaa;box-shadow:0 2px 7px #0003;color:#222;cursor:pointer}
+#titleRow .pqcaPanelIconBtn svg{width:22px;height:22px;display:block;stroke:currentColor;fill:none}
+#titleRow .pqcaPanelIconBtn.active{background:#1976d2;color:white;box-shadow:0 0 5px #1976d288}
+body.pqvLineViewport #main{display:flex;gap:12px;align-items:stretch;min-width:0;height:calc(100dvh - 64px)}
+#plotWrap{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;align-items:stretch}
+body.pqvLineViewport #main #plotStage{position:relative;flex:1;min-width:0;min-height:350px;border:1px solid #c8cdd4;overflow:hidden;background:white;display:flex;flex-direction:column;box-sizing:border-box;padding-bottom:58px}
+#plotStage .pqPlotScroll{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;max-width:100%;box-sizing:border-box}
+body.pqvLineViewport #main .plotBox{box-sizing:border-box;flex:none;min-width:0;min-height:0;max-width:none;width:100%;height:100%;}
+body.pqvLineViewport #main .plotBox.pqvLineFigureExplicit{width:var(--plotW,900px);height:var(--plotH,640px);}
+body.pqvLineViewport #main .plotBox canvas{border:0;width:100%;height:100%;display:block}
+body.pqvLineViewport #main.mainBottom{flex-direction:column;height:auto;gap:12px}
+body.pqvLineViewport #main.mainBottom #plotWrap{width:100%;min-height:480px}
+body.pqvLineViewport #main.mainBottom #plotStage{min-height:480px;flex:none}
+body.pqvLineViewport #main.mainBottom #plotStage .pqPlotScroll{height:min(var(--plotH,640px),max(320px,calc(100dvh - 250px)));flex:none}
+body.pqvLineViewport #main.mainBottom .plotBox.pqvLineFigureExplicit{height:var(--plotH,640px)}
+#plotStage #plotQuickButtons.pqvViewportCompact{bottom:10px}
+#pqvLineShortcuts{width:min(364px,calc(100vw - 26px));max-height:calc(100dvh - 24px);box-sizing:border-box;border:1px solid var(--pqv-ui-line);border-radius:12px;padding:14px 16px;background:var(--pqv-ui-surface);color:var(--pqv-ui-text);box-shadow:0 16px 42px #1c15333a;font:13px/1.45 var(--uiFont,system-ui)}
+#pqvLineShortcuts::backdrop{background:#29223737}
+.pqvLineShortcutSection{border-top:1px solid var(--pqv-ui-line);padding:10px 0 2px}
+.pqvLineShortcutSection h3{margin:0 0 5px;font-size:13px}
+.pqvLineShortcutSection dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 10px;margin:0;align-items:baseline}
+.pqvLineShortcutSection dt,.pqvLineShortcutSection dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.pqvLineShortcutSection kbd{display:inline-block;padding:2px 6px;border:1px solid var(--pqv-ui-line);border-radius:5px;background:var(--pqv-ui-soft);font:12px/1.2 ui-monospace,Consolas,monospace;white-space:nowrap}
+@media(max-width:760px){
+  body.pqvLineViewport{margin:8px}
+  body.pqvLineViewport #titleRow{height:44px;min-height:44px;margin-bottom:0;gap:4px}
+  body.pqvLineViewport #titleRow.pqvWelcomeCompactRow{height:46px;min-height:46px}
+  #titleRow #headerActions{gap:4px}
+  #titleRow .pqcaPanelIconBtn{width:44px;height:44px}
+  body.pqvLineViewport #main{height:calc(100dvh - 60px);flex-direction:column;gap:0}
+  body.pqvLineViewport #main #plotWrap{width:100%;flex:1;min-height:0}
+  body.pqvLineViewport #main #plotStage{min-height:220px;padding-bottom:64px}
+  body.pqvLineViewport #main.mainBottom{height:calc(100dvh - 60px);gap:0}
+  body.pqvLineViewport #main.mainBottom #plotStage{flex:1}
+  body.pqvLineViewport #main.mainBottom #plotStage .pqPlotScroll{height:auto;flex:1;min-height:0}
+  body.pqvLineViewport:has(#titleRow.pqvWelcomeCompactRow) #main{height:calc(100dvh - 62px)}
+}
+@media(max-width:360px){
+  #titleRow #headerActions{gap:2px}
+}
+/* Chrome theme does not change the existing scientific canvas color settings. */
+body.pqvLineViewport:has(#themePreset option[value="dark"]:checked){background:#25232e}
+body.pqvLineViewport:has(#themePreset option[value="dark"]:checked) #plotStage{background:#30303a;border-color:#57536b}
+body.pqvLineViewport:has(#themePreset option[value="dark"]:checked) #titleRow .pqcaPanelIconBtn{background:#3b3548;color:#eee9f6;border-color:#80758e}
+body.pqvLineViewport:has(#themePreset option[value="dark"]:checked) #titleRow .pqcaPanelIconBtn.active{background:#443759;color:#dfc7fd;border-color:#b48ef9}
+body.pqvLineViewport:has(#themePreset option[value="dark"]:checked) #plotStage :is(#plotQuickButtons,#pqvViewportQuickGroup,.pqvViewportPanel){
+  --pqv-q-line:#80758e;--pqv-q-bg:#30303a;--pqv-q-tint:#443759;--pqv-q-text:#f3eef8;--pqv-q-blue:#c9b4f2;
+  --pqv-q-hover:#3b3548;
+}
+body.pqvLineViewport:has(#themePreset option[value="dark"]:checked) #plotStage :is(.pqvLineQuickSelect,.pqvExportMenuMain,.pqvExportMenuTitle,.pqvLineScaleLabel){color:#f3eef8}
+body.pqvLineViewport:has(#themePreset option[value="dark"]:checked) #plotStage .pqvLineQuickSelect{background:#3b3548}
+body.pqvLineViewport:has(#themePreset option[value="dark"]:checked) #plotStage .pqvExportMenuMain:hover:not(:disabled){background:#443759}
+body.pqvLineViewport:has(#themePreset option[value="dark"]:checked) .pqvWelcomeError{background:#54242b;color:#ffe4e6;border-color:#a2636d}
+body.pqvLineViewport #main .plotBox:not(.pqvLineFigureExplicit){margin:0}
+#titleRow .pqcaPanelIconBtn svg :is(path,circle,line,polyline){fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#titleRow .pqcaPanelIconBtn svg [stroke="none"]{stroke:none;fill:currentColor}
+/* Touch controls and their inset must remain outside the canvas rectangle. */
+@media(pointer:coarse){body.pqvLineViewport #main #plotStage{padding-bottom:64px}}
+/* Band/DOS preserves native canvas sizing, splitter, independent resize and
+   popout handlers; new chrome only controls the surrounding available room. */
+body.pqvBandViewport {margin:10px 12px 12px 16px;min-width:0;overflow:hidden;background:var(--pqv-theme-panel);color:var(--pqv-ui-ink)}
+.pqvBandViewport #appTitle,.pqvBandViewport #legacyActionBar,.pqvBandViewport .pqBandLegacyResidual{display:none!important}
+.pqvBandViewport #titleRow{height:36px;min-height:36px;display:flex;align-items:center;justify-content:flex-end;gap:7px;margin:0 0 6px;position:relative}
+.pqvBandViewport #titleRow #headerActions{display:flex;align-items:center;gap:7px;margin-left:auto;flex:none}
+.pqvBandViewport #pqvPanelToggleDock{position:static!important;display:flex;gap:7px}
+.pqvBandViewport #pqvPanelToggleDock #productTourBtn{display:none!important}
+.pqvBandViewport #titleRow :is(.pqvPanelIconBtn,.pqcaPanelIconBtn){display:inline-grid;place-items:center;width:36px;height:36px;border:1px solid var(--pqv-ui-line);border-radius:9px;box-shadow:none;background:var(--pqv-ui-surface);color:var(--pqv-ui-ink);padding:0}
+.pqvBandViewport #titleRow :is(.pqvPanelIconBtn,.pqcaPanelIconBtn).active{background:var(--pqv-ui-active-bg);color:var(--pqv-ui-accent)}
+.pqvBandViewport #titleRow :is(.pqvPanelIconBtn,.pqcaPanelIconBtn) svg{width:22px;height:22px}
+.pqvBandViewport #main.pqvOverlayPanels{height:calc(100dvh - 64px);display:flex;flex-direction:row;gap:12px;min-width:0;min-height:0;align-items:stretch;padding:0}
+.pqvBandViewport:not(:has(#titleRow.pqvWelcomeCompactRow)) #main.pqvOverlayPanels{height:calc(100dvh - 190px)}
+.pqvBandViewport #plotWrap{flex:1;min-width:0;min-height:0}
+.pqvBandViewport #plotStage{position:relative;flex:1;min-height:220px;min-width:0;overflow:hidden;border:1px solid var(--pqv-ui-line);background:var(--pqv-ui-surface);border-radius:6px;box-sizing:border-box;padding-bottom:58px;display:flex;flex-direction:column}
+.pqvBandViewport #plots{overflow:auto;min-width:0;min-height:0;flex:1;max-width:100%;overscroll-behavior:contain;position:relative;display:block}
+.pqvBandViewport #wrap{width:max-content;min-width:0;max-width:none;display:flex;align-items:flex-start}
+.pqvBandViewport .plot canvas{display:block}
+.pqvBandViewport #main.pqvOverlayPanels #controlPanel.pqModern[open]{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;width:clamp(330px,var(--pqvControlPanelW,25vw),650px)!important;min-width:330px!important;max-width:65vw!important;height:100%!important;max-height:100%!important;flex:none;display:flex;flex-direction:column;overflow:hidden!important;padding:8px 10px 0!important;border:1px solid var(--pqv-ui-line)!important;box-shadow:none!important;background:var(--pqv-theme-panel)!important}
+.pqvBandViewport #main.pqvOverlayPanels #controlPanel.hidden{display:none!important}
+.pqvBandViewport #main.pqvOverlayPanels #controlPanel>summary{height:auto!important;min-height:40px!important;position:relative!important;top:auto!important;margin:0!important;padding:0 2px 6px!important;background:var(--pqv-theme-panel)!important;color:var(--pqv-ui-ink)!important}
+.pqvBandViewport #main.pqvOverlayPanels #controlPanel>summary::before{display:none!important}
+.pqvBandViewport #controlPanel summary :is(.summarySel,#panelCollapseBtn,#grpCollapseAll){display:none!important}
+.pqvBandViewport #controlPanel #cpTitle{display:inline!important}
+.pqvBandViewport #main.pqvOverlayPanels #marksPanel{z-index:1800;background:var(--pqv-theme-panel)!important;color:var(--pqv-ui-ink);border:1px solid var(--pqv-ui-line)!important;box-shadow:0 6px 24px #1c153325!important}
+.pqvBandViewport #main.pqvOverlayPanels #marksPanel .marksHead{background:var(--pqv-theme-panel)!important;color:var(--pqv-ui-ink);padding:8px 12px!important}
+.pqvBandViewport #main.pqvOverlayPanels #marksPanel .marksHead::before{display:none}
+.pqvBandViewport .marks :is(#delta,#markList,.mi){color:var(--pqv-ui-ink);background:var(--pqv-ui-surface);overflow-wrap:anywhere}
+.pqvBandViewport #controlPanel .pqBandPlugin{background:var(--pqv-ui-surface)!important;border-color:var(--pqv-ui-line)!important}
+.pqvBandViewport #main #controlPanel .pqBandPlugin h4.pqLinePluginTitle{background:none!important;color:var(--pqv-ui-ink)!important;padding:2px!important;margin:0 0 6px!important}
+.pqvBandViewport #main #controlPanel .pqBandOldGroup{border:0!important;background:none!important;margin:0;padding:0!important;overflow:visible!important}
+#controlPanel .pqBandOldGroup>h4,#controlPanel .pqBandLegacyResidual,#controlPanel .pqBandLegacyBreak{display:none!important}
+#controlPanel .pqBandPlugin :is(.grid,.pqBandFrameBody,.pqBandOldGroup>.grid){display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0;width:100%;margin:0;padding:0;background:none!important}
+#controlPanel .pqBandPlugin :is(.grid,.pqBandFrameBody,.pqBandDynamicFrame)>.br{display:none}
+#controlPanel .pqBandPlugin :is(.subTitle,.analysisSection,.ufSubsecHead) button:not(.helpBtn){display:none!important}
+#controlPanel .pqBandPlugin .pqBandOpenFrame{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;background:none!important;border:0!important;margin:0;padding:0!important;min-width:0;width:100%}
+#controlPanel .pqBandFrameBody>.subTitle{display:none!important}
+#controlPanel .pqBandPlugin .pqBandDynamicFrame{border:1px solid var(--pqv-ui-line)!important;border-radius:7px;padding:7px!important}
+#controlPanel .pqBandPlugin .pqBandDynamicFrame>.analysisSection{background:none!important;color:var(--pqv-ui-ink);padding:0;font-size:1em;font-weight:650!important;cursor:default}
+#controlPanel .pqBandPlugin .pqBandFrame{border:1px solid var(--pqv-ui-line)!important;border-radius:7px;padding:7px!important}
+#controlPanel .pqBandPlugin .ufSubsecBody{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+#controlPanel .pqBandPlugin .ufSubsecHead{font-weight:650!important;color:var(--pqv-ui-ink);background:transparent!important;cursor:default}
+#controlPanel .pqBandPlugin :is(.pqBandTabHidden,.hidden,.pqLineDetailHidden){display:none!important}
+#controlPanel .pqBandPlugin .pqLineCaption{font-weight:450!important}
+#controlPanel .pqBandPlugin .pqLineRow{font-size:var(--uiFontSize)!important;min-height:2em}
+#controlPanel .pqBandPlugin .pqLineRow .pqLineEditor>:is(select,input:not([type=checkbox]):not([type=range])){font-size:.93em!important;min-height:2em}
+#controlPanel .pqBandPlugin .pqLineEditor>input[type=color]{width:3em!important}
+#controlPanel .pqBandPlugin .pqBandCompound .pqLineEditor{display:grid;grid-template-columns:auto minmax(0,1fr)}
+#controlPanel .pqBandPlugin .pqLineEditor>:is(input,select){min-width:0;max-width:100%}
+#controlPanel .pqBandPlugin .pqLineRow .pqLineCaption{overflow-wrap:anywhere}
+#controlPanel .pqBandPlugin .pqBandUnfold .pqLineSection:empty{display:none}
+#controlPanel .pqBandUnfold .pqLineContents .pqLineSection:not([data-band-pane=sum]){display:none!important}
+#controlPanel .pqBandPlugin .pqvPlotModeControls{display:flex;gap:4px;min-width:0;padding:0}
+#controlPanel .pqBandPlugin .pqvPlotModeControls .section,#controlPanel .pqBandPlugin .pqvPlotModeControls .br{display:none!important}
+#controlPanel .pqBandPlugin .pqvPlotModeBtn{flex:1 1 0;min-width:0;white-space:normal;font-size:.9em!important}
+#controlPanel .pqBandPlugin .pqvPlotModeBtn.active{background:var(--pqv-ui-soft);color:var(--pqv-ui-accent);border-color:var(--pqv-ui-line)}
+#controlPanel .pqBandPlugin .mgrRow{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,auto);gap:3px}
+#controlPanel .pqBandPlugin .mgrRow button{white-space:normal;min-width:0;padding-inline:3px}
+#controlPanel .pqBandPlugin :is(.sumList,.ufstatus,.ufHint,.analysisBox){white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;background:var(--pqv-ui-surface);color:var(--pqv-ui-ink);border-color:var(--pqv-ui-line)}
+#controlPanel .pqBandPlugin .sumList{max-height:150px}
+#controlPanel .pqBandPlugin button:not(.helpBtn){color:var(--pqv-ui-ink);background:var(--pqv-ui-surface)}
+#controlPanel .pqBandPlugin button.pqLineAction,#controlPanel .pqBandPlugin button:is(#cpOpenFiles,#gapAnalyze,#dosIntegrate,#pdosSumMake,#ufSumMake,#exportPNG,#exportBandPNG,#exportDosPNG){background:var(--pqv-ui-soft);color:var(--pqv-ui-accent);font-weight:650!important}
+#controlPanel .pqBandPlugin .pqLineTabs button[aria-pressed=true]{background:var(--pqv-ui-accent)!important;color:#fff!important}
+#controlPanel .pqBandPlugin label:has(input[type=color]) .pqLineEditor{justify-content:flex-start}
+#controlPanel .pqBandPlugin .pqLineCheck input:checked+.pqFramedToggle{background:linear-gradient(115deg,#6521d5,#9134e8)}
+#controlPanel .pqBandPlugin .pqLineCheck .pqFramedToggle{background:#b5b3bf}
+#controlPanel .pqBandPlugin .pqLineStatus:empty::before{content:"No messages yet."}
+.pqBandHelp{position:fixed;z-index:5500!important;background:var(--pqv-ui-surface);color:var(--pqv-ui-ink)}
+.pqvPopoutWrap #controlPanel.pqModern{display:flex!important;flex-direction:column!important;height:100%!important}
+.pqvPopoutWrap #controlPanel .pqShellBody{flex:1}
+@media(max-width:760px){
+ body.pqvBandViewport{margin:8px}
+ .pqvBandViewport #titleRow{height:44px;min-height:44px;gap:4px;margin-bottom:0}
+ .pqvBandViewport #titleRow :is(.pqvPanelIconBtn,.pqcaPanelIconBtn){width:44px;height:44px}
+ .pqvBandViewport #titleRow #headerActions,.pqvBandViewport #pqvPanelToggleDock{gap:4px}
+ .pqvBandViewport #main.pqvOverlayPanels{height:calc(100dvh - 62px);gap:0}
+ .pqvBandViewport:not(:has(#titleRow.pqvWelcomeCompactRow)) #main.pqvOverlayPanels{height:calc(100dvh - 270px)}
+ .pqvBandViewport #main.pqvOverlayPanels #controlPanel.pqModern[open]{position:absolute!important;top:0!important;right:0!important;max-width:100%!important;width:100%!important;min-width:0!important;z-index:2000}
+ .pqvBandViewport #plotStage{padding-bottom:64px}
+ #controlPanel .pqBandPlugin .mgrRow{grid-template-columns:minmax(0,1fr) repeat(2,auto)}
+}
+@media(pointer:coarse){
+ #controlPanel .pqBandPlugin .pqLineRow .pqLineEditor>:is(input:not([type=checkbox]):not([type=range]),select),#controlPanel .pqBandPlugin button:not(.helpBtn){min-height:44px}
+ #controlPanel .pqBandPlugin .pqLineCheck{min-height:44px}
+}
+/* Align startup card to the available plot column exactly as Line. */
+.pqvBandViewport:not(:has(#titleRow.pqvWelcomeCompactRow)) #main.pqvOverlayPanels{height:calc(100dvh - 64px)}
+.pqvBandViewport #plotWrap #topChrome{margin-bottom:8px}
+.pqvBandViewport #main.pqvOverlayPanels #controlPanel.pqModern[open]{width:clamp(360px,var(--pqvControlPanelW,25vw),650px)!important;min-width:330px!important}
+.pqvBandViewport #controlPanel .pqLauncherInline .pqLauncherLabel{font-size:12px!important;font-weight:600!important;line-height:1.25;overflow-wrap:normal}
+.pqvBandViewport #controlPanel .pqLauncherInline .pqLauncherTile{padding:2px}
+.pqvBandViewport #controlPanel #pqvSettingsDetail .pqvPluginUiRow button{font-size:calc(var(--uiFontSize,14px)*.79)!important;font-weight:600!important}
+.pqvBandViewport #controlPanel>summary>b{font-weight:700!important}
+.pqvBandViewport #controlPanel .pqLineTabs button{font-size:calc(var(--uiFontSize,14px)*.87)!important}
+.pqvBandViewport #controlPanel .pqBandPlugin .pqFramedMajorTitle{font-weight:650!important}
+.pqvBandViewport #controlPanel .pqBandPlugin .pqLineCaption{font-weight:450!important;font-size:.93em!important}
+.pqvBandViewport #controlPanel .pqBandPlugin .pqLineRow .pqLineEditor>:is(select,input:not([type=checkbox]):not([type=range])){font-size:.93em!important}
+.pqvBandViewport #controlPanel .pqBandPlugin :is(.pqLineNote,.ufstatus,.ufHint){font-size:calc(var(--uiFontSize,14px)*.84)!important}
+@media(max-width:760px){
+ .pqvBandViewport:not(:has(#titleRow.pqvWelcomeCompactRow)) #main.pqvOverlayPanels{height:calc(100dvh - 62px)}
+ .pqvBandViewport #main.pqvOverlayPanels #controlPanel.pqModern[open]{width:100%!important;min-width:0!important}
+}
+/* Dataset names are never sacrificed to fit actions into a single narrow row. */
+#controlPanel .pqBandPlugin .mgrRow{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px 0}
+#controlPanel .pqBandPlugin .mgrRow>.mgrName{grid-column:1/-1;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:.9em!important}
+#controlPanel .pqBandPlugin .mgrRow button{font-size:.85em!important}
+#controlPanel .pqBandPlugin .pqBandConditionalHint[hidden]{display:none!important}
+#controlPanel .pqBandPlugin .pqLineCommon>button{color:var(--pqv-ui-accent);background:var(--pqv-ui-soft);font-weight:650!important}
+/* Explicit simultaneous panel ownership: desktop marks sit beside the control panel,
+   not in front of its controls; a phone opens one panel at a time. */
+@media(min-width:761px){
+ .pqvBandViewport:has(#controlPanel:not(.hidden)) #main.pqvOverlayPanels #marksPanel{right:calc(clamp(360px,var(--pqvControlPanelW,25vw),650px) + 24px)!important;max-width:calc(100vw - clamp(360px,var(--pqvControlPanelW,25vw),650px) - 40px)!important;min-width:0!important}
+}
+#main.pqvOverlayPanels #controlPanel .pqBandPlugin .pqBandDynamicFrame,
+#main.pqvOverlayPanels #controlPanel .pqBandPlugin .pqBandOpenFrame,
+#main.pqvOverlayPanels #controlPanel .pqBandPlugin .pqBandOldGroup,
+#main.pqvOverlayPanels #controlPanel .pqBandPlugin .pqBandOldGroup>.grid,
+#main.pqvOverlayPanels #controlPanel .pqBandPlugin .pqBandOpenFrame :is(.analysisSection,.ufSubsecHead,.ufSubsecBody){background:transparent!important;color:var(--pqv-ui-ink)!important}
+#controlPanel .pqBandUnfold[data-band-active-tab=sum]>.pqLineCommon{display:none!important}
+#controlPanel .pqBandPlugin .pqLineTabs{background:var(--pqv-ui-soft);border:1px solid var(--pqv-ui-line);border-radius:7px;padding:1px}
+#controlPanel .pqBandPlugin .pqLineTabs button:not([aria-pressed=true]){border:0!important;background:transparent!important;box-shadow:none;color:var(--pqv-ui-ink)!important}
+#controlPanel .pqBandPlugin .pqLineTabs button[aria-pressed=true]{border:0!important;box-shadow:none}
+#controlPanel .pqBandPlugin label:has(input[type=color]) .pqLineEditor{justify-content:flex-end}
+#controlPanel .pqBandPlugin .pqBandDynamicFrame>.analysisSection,
+#controlPanel .pqBandPlugin .pqBandFrame>.ufSubsecHead{font-weight:650!important}
+#controlPanel .pqBandPlugin #exportCfg{width:100%!important;min-width:0!important;height:auto!important;min-height:2em;white-space:normal}
+#controlPanel .pqBandPlugin button:is(#exportPNG,#exportBandPNG,#exportDosPNG){width:100%!important;white-space:normal}
+.pqvBandViewport #controlPanel .pqLauncher .pqLauncherLabel{font-size:12px!important;font-weight:600!important}
+.pqvBandViewport #topChrome:has(>#drop.hidden){display:none}
+#controlPanel .pqBandVisibility{display:grid;gap:4px}
+#controlPanel .pqBandDisplayToggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;border-bottom:1px solid var(--pqv-ui-line);padding-bottom:3px}
+#controlPanel .pqBandDisplayToggles:last-child{border-bottom:0;padding-bottom:0}
+#controlPanel .pqBandDisplayToggles .pqLineCaption{font-size:.83em!important;overflow-wrap:normal}
+@container(max-width:235px){#controlPanel .pqBandDisplayToggles{grid-template-columns:1fr}}
+.pqBandEmptyPlot{position:absolute;top:calc(50% - 29px);left:50%;transform:translate(-50%,-50%);pointer-events:none;display:grid;gap:6px;max-width:calc(100% - 70px);width:max-content;text-align:center;padding:14px 18px;background:color-mix(in srgb,var(--pqv-ui-surface) 95%,transparent);color:var(--pqv-ui-ink);border:1px solid var(--pqv-ui-line);border-radius:10px;box-shadow:0 4px 12px #1c15331a;z-index:2}
+.pqBandEmptyPlot[hidden]{display:none}
+.pqBandEmptyPlot strong{font-size:1em}
+.pqBandEmptyPlot span{color:var(--pqv-ui-muted);font-size:.85em}
+#phase4Modal:has(.kbd) .modalBox{width:min(340px,calc(100vw - 26px));box-sizing:border-box;background:var(--pqv-ui-surface);color:var(--pqv-ui-ink);border:1px solid var(--pqv-ui-line)}
+#phase4Modal:has(.kbd) ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+#phase4Modal:has(.kbd) li{line-height:1.4;overflow-wrap:anywhere}
+#phase4Modal:has(.kbd) .kbd{display:inline-block;min-width:2em;text-align:center;color:var(--pqv-ui-ink);background:var(--pqv-ui-soft);border-color:var(--pqv-ui-line)}
+body.pqvBandViewport .pqLauncher .pqLauncherLabel{font-size:12px!important;font-weight:600!important;line-height:1.25;overflow-wrap:normal}
+#controlPanel .pqBandPlugin .mgrRow button{font-size:calc(var(--uiFontSize,14px)*.86)!important;min-height:max(28px,2em)}
+@media(pointer:coarse){#controlPanel .pqBandPlugin .mgrRow button{min-height:44px}}
+@media(max-width:760px){.pqvBandViewport #main.pqvOverlayPanels #controlPanel.pqModern[open]{left:0!important;right:0!important;max-width:100%!important}}
+.pqBandScrollHint{position:absolute;right:7px;bottom:8px;z-index:1;padding:4px 7px;color:var(--pqv-ui-muted);background:var(--pqv-ui-surface);font-size:11px;border:1px solid var(--pqv-ui-line);border-radius:5px;pointer-events:none}
+.pqBandScrollHint[hidden]{display:none}
+#controlPanel .pqBandPlugin .mgrRow>.mgrName{font-size:calc(var(--uiFontSize,14px)*.93)!important}
+#controlPanel .pqBandPlugin .mgrRow button{font-size:max(12px,calc(var(--uiFontSize,14px)*.86))!important}
+/* At phone-320 widths, use balanced 2-column tabs rather than splitting names. */
+@container(max-width:225px){
+ #controlPanel .pqBandPlugin .pqLineTabs:has(>button:nth-child(4)){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+ #controlPanel .pqBandPlugin .pqLineTabs button{white-space:normal;overflow-wrap:normal;word-break:normal;text-wrap:balance}
+}

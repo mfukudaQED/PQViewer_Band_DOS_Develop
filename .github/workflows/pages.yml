@@ -1,0 +1,37 @@
+name: Deploy PQViewer Band/DOS Develop
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.repository == 'mfukudaQED/PQViewer_Band_DOS_Develop' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Assemble static viewer
+        run: |
+          mkdir -p _site
+          cp -a index.html src assets README.md README.ja.md LICENSE docs _site/
+          touch _site/.nojekyll
+          test -f _site/src/ui/band-panels.js
+          test -f _site/assets/mathjax/tex-svg.js
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: _site
+          include-hidden-files: true
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1

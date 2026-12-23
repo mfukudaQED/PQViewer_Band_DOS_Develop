@@ -1,0 +1,222 @@
+/* SPDX-License-Identifier: MPL-2.0 — PQViewer shared inspector conventions. */
+#controlPanel .pqLinePlugin{
+ --pqLineFont:var(--uiFontSize,14px);
+ --pqLineControl:2em;
+ --pqLineGap:calc(var(--pqLineFont)*.38);
+ --pqLineStroke:var(--pqv-ui-line,#d6d7e9);
+ --pqLineAccent:var(--pqv-ui-accent,#7226dc);
+ --pqLineSurface:var(--pqv-ui-surface,#fff);
+ --pqLineInk:var(--pqv-ui-ink,#19172c);
+ min-width:0;container-type:inline-size;color:var(--pqLineInk);
+ font-size:var(--pqLineFont);overflow:visible!important;
+}
+#controlPanel .pqLinePlugin[hidden],
+#controlPanel .pqLinePlugin .pqLineDetailHidden,
+#controlPanel .pqLinePlugin :is(.pqLineSection,.pqLineFrame,.pqLineTabs,.pqLineEmptyHint,.pqLineNote)[hidden]{display:none!important}
+#controlPanel .pqLinePlugin .pqLinePluginTitle{
+ font-size:calc(var(--pqLineFont)*1.075)!important;margin:0 0 6px;min-height:30px;cursor:default!important;
+ display:flex;align-items:center;gap:6px;justify-content:space-between;border-bottom:1px solid var(--pqLineStroke);
+}
+#controlPanel .pqLinePlugin .pqLinePluginTitle .helpBtn{
+ flex:none;display:grid;place-items:center;margin:0;padding:3px;min-width:26px;width:26px;min-height:26px;height:26px;
+ border-radius:7px;background:var(--pqv-ui-soft,#f2ecff);color:var(--pqLineAccent);border:0;
+}
+#controlPanel .pqLinePluginTitle .helpBtn svg{width:18px;height:18px}
+#controlPanel .pqLinePlugin .pqLineTabs{margin:0 0 7px;min-width:0;display:flex;overflow:visible;}
+#controlPanel .pqLinePlugin .pqLineTabs button{padding:3px 5px!important;flex:1 1 auto;min-width:0;white-space:normal;line-height:1.15;font-size:calc(var(--pqLineFont)*.87)!important;}
+#controlPanel .pqLinePlugin .pqLineTabsWrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;}
+#controlPanel .pqLinePlugin .pqLineCommon{display:grid;gap:var(--pqLineGap);min-width:0;padding-bottom:calc(var(--pqLineFont)*.38);margin-bottom:calc(var(--pqLineFont)*.45);}
+#controlPanel .pqLinePlugin .pqLineCommon:empty{display:none}
+#controlPanel .pqLinePlugin .pqLineCommon>.pqLineFrame{margin-top:3px}
+#controlPanel .pqLinePlugin .pqLineVisibility{position:static;padding:4px 6px;margin:0;box-shadow:none}
+#controlPanel .pqLinePlugin .pqLineContents{min-width:0}
+#controlPanel .pqLinePlugin .pqLineSection{min-width:0;display:grid;gap:var(--pqLineGap);}
+#controlPanel .pqLinePlugin.pqLineSingleSelection .pqLineSection>.pqFramedMajorTitle,#controlPanel .pqLinePlugin .pqLineSingleTab>.pqFramedMajorTitle{display:none}
+#controlPanel .pqLinePlugin .pqLineSection>.pqFramedMajorTitle{margin-bottom:1px}
+#controlPanel .pqLinePlugin .pqLineFrame{
+ border:1px solid var(--pqLineStroke);border-radius:7px;min-width:0;
+ background:transparent;color:inherit;display:grid;gap:var(--pqLineGap);
+ padding:calc(var(--pqLineFont)*.33) calc(var(--pqLineFont)*.52) calc(var(--pqLineFont)*.5);
+ margin:calc(var(--pqLineFont)*.55) 0 0;
+ overflow:visible;
+}
+#controlPanel .pqLinePlugin .pqLineFrame legend{font-weight:650;font-size:var(--pqLineFont);padding-inline:.3em;}
+#controlPanel .pqLinePlugin .pqLineFrameBody{display:grid;gap:var(--pqLineGap);min-width:0;margin:0;padding:0;border:0;background:none}
+#controlPanel .pqLinePlugin .pqLineFrameBody>.small{display:none}
+#controlPanel .pqLinePlugin .pqLineRow{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,49%);gap:calc(var(--pqLineFont)*.5);
+ align-items:center;min-width:0;min-height:var(--pqLineControl);margin:0;
+ font-size:calc(var(--pqLineFont)*.92857);line-height:1.23;
+}
+#controlPanel .pqLinePlugin .pqLineRow .pqLineCaption{min-width:0;overflow-wrap:anywhere;display:flex;align-items:center;gap:3px;line-height:1.2;}
+#controlPanel .pqLinePlugin .pqLineRow .pqLineEditor{
+ min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:4px;position:relative;
+}
+#controlPanel .pqLinePlugin .pqLineRow .pqLineEditor>:is(select,input:not([type=checkbox]):not([type=range]):not([type=color]),.stylePicker){width:100%!important;max-width:100%;min-width:0;box-sizing:border-box}
+#controlPanel .pqLinePlugin .pqLineRow .pqLineEditor>:is(select,input:not([type=checkbox]):not([type=range]),.stylePicker .stylePickerBtn){height:var(--pqLineControl);min-height:var(--pqLineControl);padding:2px 6px;box-sizing:border-box;font-size:inherit;border:1px solid var(--pqLineStroke);color:inherit;background:var(--pqLineSurface);border-radius:6px}
+#controlPanel .pqLinePlugin .pqLineRow .pqLineEditor input[type=color]{width:3em;height:var(--pqLineControl);padding:3px;flex:none;}
+#controlPanel .pqLinePlugin .pqLineRow .pqLineEditor .stylePickerBtn{width:100%;display:flex;align-items:center;justify-content:center;}
+#controlPanel .pqLinePlugin .pqLineRow .pqLineEditor .stylePickerMenu{z-index:12;inset-inline-end:0;inset-inline-start:auto;min-width:100%;width:max-content;max-width:90cqw;max-height:180px}
+#controlPanel .pqLinePlugin .pqLineRow .nativeHiddenSelect{width:1px!important;height:1px!important;padding:0!important;min-height:0!important}
+#controlPanel .pqLinePlugin .pqLineCaption .helpBtn{
+ position:relative;z-index:2;flex:none;padding:0;width:1.2em;height:1.2em;min-width:1.2em!important;min-height:1.2em!important;border-radius:50%;margin:0;color:var(--pqLineAccent);
+}
+#controlPanel .pqLinePlugin .pqLineCheck{
+ grid-template-columns:minmax(0,1fr) auto;cursor:pointer;
+}
+#controlPanel .pqLinePlugin .pqLineCheck .pqLineEditor{width:calc(var(--pqLineFont)*2.15);height:calc(var(--pqLineFont)*1.22);position:relative}
+#controlPanel .pqLinePlugin .pqLineCheck input[type=checkbox]{
+ position:absolute;inset:0;width:100%!important;height:100%!important;margin:0;opacity:0;cursor:pointer;
+}
+#controlPanel .pqLinePlugin .pqLineCheck .pqFramedToggle{width:100%;display:block;height:calc(var(--pqLineFont)*1.22);flex:none;position:relative;pointer-events:none}
+#controlPanel .pqLinePlugin .pqLineCheck input:checked+.pqFramedToggle{background:linear-gradient(115deg,#6521d5,#9134e8)}
+#controlPanel .pqLinePlugin .pqLineCheck input:checked+.pqFramedToggle::after{transform:translateX(calc(var(--pqLineFont)*.93))}
+#controlPanel .pqLinePlugin .pqLineCheck input:focus-visible+.pqFramedToggle{outline:2px solid var(--pqLineAccent);outline-offset:2px}
+#controlPanel .pqLinePlugin .pqLineVisibility .pqLineCheck{display:flex;justify-content:space-between;gap:4px}
+#controlPanel .pqLinePlugin .pqLineVisibility .pqLineCheck .pqLineEditor{flex:none;}
+#controlPanel .pqLinePlugin input[type=range]{
+ appearance:auto;accent-color:var(--pqLineAccent);min-width:0!important;width:100%!important;padding:0;border:0;background:transparent;margin:0;
+}
+#controlPanel .pqLinePlugin .pqLineRange{grid-template-columns:minmax(0,32%) minmax(0,1fr)}
+#controlPanel .pqLinePlugin .pqLineRange .pqLineEditor>.pqLineRangeNumber{
+ flex:0 0 4.3em;width:4.3em!important;text-align:right;padding-inline:2px;
+}
+#controlPanel .pqLinePlugin .pqLineRange .pqLineEditor>span[id]:not(.pqLineRedundantValue){min-width:3ch;max-width:6ch;overflow-wrap:anywhere;text-align:end;font-size:.82em}
+#controlPanel .pqLinePlugin .pqLineRedundantValue{display:none!important}
+#controlPanel .pqLinePlugin .pqLineAnimFrame{grid-template-columns:1fr;}
+#controlPanel .pqLinePlugin .pqLineAnimFrame .pqLineEditor{width:100%}
+#controlPanel .pqLinePlugin .pqLineButtons{display:flex;align-items:stretch;gap:4px;flex-wrap:wrap;min-width:0}
+#controlPanel .pqLinePlugin .pqLineButtons button{
+ flex:1 1 auto;min-width:0;min-height:var(--pqLineControl);padding:3px 6px;
+ border:1px solid var(--pqLineStroke);border-radius:6px;background:var(--pqLineSurface);color:inherit;font-size:calc(var(--pqLineFont)*.92857);line-height:1.2;white-space:normal;
+}
+#controlPanel .pqLinePlugin .pqLineButtons button:hover:not(:disabled){background:var(--pqv-ui-soft,#f2ecff);color:var(--pqLineAccent)}
+#controlPanel .pqLinePlugin .pqLineButtons button:is(#runCmd,#addExprFromTable,#addTextBox,#saveFramePNG),#controlPanel .pqLinePlugin .pqLineAction{
+ background:var(--pqv-ui-soft,#f2ecff);border-color:var(--pqLineStroke);color:var(--pqLineAccent);font-weight:620;
+}
+#controlPanel .pqLinePlugin .pqLineTransport{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(3.4em,1.8fr) minmax(0,1fr) minmax(0,1fr);}
+#controlPanel .pqLinePlugin .pqLineTransport button{font-size:calc(var(--pqLineFont)*.99);padding-inline:1px;min-height:var(--pqLineControl)}
+#controlPanel .pqLinePlugin .pqLineTransport #animPlay{color:var(--pqLineAccent);font-weight:620;background:var(--pqv-ui-soft,#f2ecff);}
+#controlPanel .pqLinePlugin :is(.sumList,.status,.pqLineStatus){
+ box-sizing:border-box;min-width:0;width:100%;font-size:calc(var(--pqLineFont)*.86);line-height:1.45;overflow-wrap:anywhere;
+ border:1px solid var(--pqLineStroke);border-radius:7px;padding:6px;background:var(--pqLineSurface);color:inherit;
+}
+#controlPanel .pqLinePlugin .sumList{max-height:none;overflow:auto;}
+#controlPanel .pqLinePlugin :is(.plotRow,.seriesRow){
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:3px;
+ align-items:center;min-width:0;border-bottom:1px solid var(--pqLineStroke);
+}
+#controlPanel .pqLinePlugin :is(.plotRow,.seriesRow)>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#controlPanel .pqLinePlugin :is(.plotRow,.seriesRow) button{font-size:.86em;min-width:0;min-height:var(--pqLineControl);padding-inline:3px;}
+#controlPanel .pqLinePlugin .pqLineFileItem{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.55}
+#controlPanel .pqLinePlugin .pqLineNote{font-size:calc(var(--pqLineFont)*.84);line-height:1.4;margin:3px 0;color:var(--pqv-ui-muted,#776e89);overflow-wrap:anywhere}
+#controlPanel .pqLinePlugin .pqLineFrameBody .presetDnDWrap{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;}
+#controlPanel .pqLinePlugin .presetDnDBox{background:var(--pqLineSurface);border-color:var(--pqLineStroke);min-width:0}
+#controlPanel .pqLinePlugin .presetOrderList{max-height:130px}
+#controlPanel .pqLinePlugin .presetOrderItem{background:var(--pqLineSurface);border-color:var(--pqLineStroke);cursor:grab}
+#controlPanel .pqLinePlugin :is(#cmd,#styleConfigJson){width:100%;min-width:0;box-sizing:border-box;resize:vertical;min-height:9em;font:400 .88em/1.4 ui-monospace,monospace;color:inherit;background:var(--pqLineSurface);border:1px solid var(--pqLineStroke)}
+#controlPanel .pqLinePlugin .pqLineStatus{white-space:pre-wrap;line-height:1.45;min-height:2.4em;max-height:none;}
+#controlPanel .pqLinePlugin .pqLineStatus:empty::before{content:"No messages yet.";color:var(--pqv-ui-muted,#776e89)}
+.pqLineHelp.helpPopover{
+ z-index:2100;width:min(350px,calc(100vw - 16px));box-sizing:border-box;max-height:calc(100dvh - 24px);
+ padding:10px 12px;border:1px solid var(--pqv-ui-line,#d6d7e9);border-radius:10px;
+ background:var(--pqv-ui-surface,#fff);color:var(--pqv-ui-ink,#19172c);overflow:auto;
+}
+.pqLineHelp .pqLineHelpHead{display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:move;touch-action:none;}
+.pqLineHelp .pqLineHelpHead h3{font-size:1.1em;margin:0}
+.pqLineHelp .pqLineHelpHead button{min-width:28px;height:28px;border-radius:6px;cursor:pointer;margin:0}
+.pqLineHelp p{line-height:1.45;margin:.6em 0}
+@container(max-width:235px){
+ #controlPanel .pqLinePlugin .pqLineTabs:not(.pqLineTabsWrap){display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr))}
+ #controlPanel .pqLinePlugin .pqLineRow{grid-template-columns:minmax(0,1fr) minmax(0,48%);gap:3px}
+ #controlPanel .pqLinePlugin .pqLineCheck{grid-template-columns:minmax(0,1fr) auto}
+ #controlPanel .pqLinePlugin .pqLineRange{grid-template-columns:minmax(0,29%) minmax(0,1fr)}
+ #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow){grid-template-columns:auto minmax(0,1fr) auto;gap:3px}
+ #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow)>button:first-of-type{grid-column:1;grid-row:2;}
+ #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow)>button:nth-of-type(2){grid-column:2;grid-row:2}
+ #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow)>button:nth-of-type(3){grid-column:3;grid-row:2}
+ #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow)>span{grid-column:2/-1}
+}
+@media(pointer:coarse){
+ #controlPanel .pqLinePlugin{--pqLineControl:max(44px,2em)}
+ #controlPanel .pqLinePlugin .pqLineTabs button,#controlPanel .pqLinePlugin .pqLineButtons button{min-height:var(--pqLineControl)}
+ #controlPanel .pqLinePlugin .pqLineCheck{min-height:44px;}
+ #controlPanel .pqLinePlugin .pqLinePluginTitle .helpBtn{width:44px;height:44px;min-height:44px}
+ #controlPanel .pqLinePlugin .pqLineCaption .helpBtn{width:24px;height:24px;min-width:24px!important;min-height:24px!important}
+ #controlPanel .pqLinePlugin .stylePickerItem{height:44px}
+ .pqLineHelp .pqLineHelpHead button{width:44px;height:44px}
+}
+
+/* Standalone toggle safety: the shared C1 stylesheet supplies the same
+   geometry. Keep the knob visible in every inspector and theme. */
+#controlPanel .pqLinePlugin .pqLineCheck .pqFramedToggle{
+ border:0;background:#c6c4d0;border-radius:999px;box-shadow:none;
+}
+#controlPanel .pqLinePlugin .pqLineCheck .pqFramedToggle::after{
+ content:"";display:block;position:absolute;
+ width:calc(var(--pqLineFont)*.93);height:calc(var(--pqLineFont)*.93);
+ inset-inline-start:calc(var(--pqLineFont)*.145);top:calc(var(--pqLineFont)*.145);
+ background:#fff;border-radius:50%;box-shadow:0 1px 2px #23213822;
+}
+#controlPanel .pqLinePlugin .pqLineCheck input:checked+.pqFramedToggle{background:linear-gradient(115deg,#6521d5,#9134e8);}
+#controlPanel .pqLinePlugin .pqLineCheck input:checked+.pqFramedToggle::after{transform:translateX(calc(var(--pqLineFont)*.93));}
+#controlPanel .pqLinePlugin .pqLineCheck input:disabled+.pqFramedToggle{opacity:.45;}
+#controlPanel .pqLinePlugin .pqLineVisibility{
+ display:grid;gap:2px;background:color-mix(in srgb,var(--pqv-ui-soft,#f2ecff) 24%,var(--pqLineSurface));
+ border:1px solid var(--pqLineStroke);border-radius:7px;padding:4px 6px;box-shadow:none;
+}
+#controlPanel .pqLinePlugin .pqLineVisibility .pqFramedVisibilityRow{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 6px;
+}
+#controlPanel .pqLinePlugin .pqLineVisibility .pqFramedVisibilityRow>.pqLineCheck:only-child{grid-column:1/-1}
+#controlPanel .pqLinePlugin .pqLineVisibility .pqFramedVisibilityRow>.pqLineCheck{font-size:calc(var(--pqLineFont)*.9);}
+#controlPanel .pqLinePlugin .pqLineSection>.pqFramedMajorTitle+.pqLineFrame{margin-top:0;}
+#controlPanel .pqLinePlugin .pqLineCommon{padding-bottom:0;margin-bottom:calc(var(--pqLineFont)*.6);}
+#controlPanel .pqLinePlugin .pqLineAnimFrame>.pqLineCaption{
+ position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);
+}
+#controlPanel .pqLinePlugin #animFrameVal{
+ flex:0 0 6ch!important;min-width:6ch!important;max-width:none!important;white-space:nowrap;overflow-wrap:normal!important;font-variant-numeric:tabular-nums;
+}
+@container(max-width:210px){
+ #controlPanel .pqLinePlugin .pqLineVisibility .pqFramedVisibilityRow{grid-template-columns:1fr;}
+}
+
+#controlPanel .pqLinePlugin :is(.plotRow,.seriesRow):has(>.pqLineListChoice){
+ grid-template-columns:minmax(0,1fr) auto auto auto;
+}
+#controlPanel .pqLinePlugin :is(.plotRow,.seriesRow) .pqLineListChoice{
+ display:flex;align-items:center;gap:4px;min-width:0;min-height:var(--pqLineControl);cursor:pointer;flex-wrap:nowrap;
+}
+#controlPanel .pqLinePlugin :is(.plotRow,.seriesRow) .pqLineListChoice>input{flex:0 0 auto;margin:0;}
+#controlPanel .pqLinePlugin :is(.plotRow,.seriesRow) .pqLineListChoice>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;display:block}
+@container(max-width:235px){
+ #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow):has(>.pqLineListChoice){grid-template-columns:repeat(3,minmax(0,1fr));}
+ #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow) .pqLineListChoice{grid-column:1/-1;grid-row:1}
+}
+@media(pointer:coarse){
+ #controlPanel .pqLinePlugin .pqLinePluginTitle .helpBtn{
+  width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;flex:0 0 44px;
+ }
+ #controlPanel .pqLinePlugin .pqLineCaption .helpBtn::after{
+  content:"";position:absolute;inset:-10px;display:block;
+ }
+ #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow)>button{min-width:44px!important;min-height:44px!important;}
+ #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow) .pqLineListChoice>input{width:17px;height:17px;accent-color:var(--pqLineAccent)}
+}
+
+/* Four-tab inspectors need two rows at the smallest handset panel width.
+   Keep their words intact rather than shrinking the UI font. */
+#controlPanel .pqLinePlugin .pqLineTabs button{white-space:normal!important;overflow-wrap:anywhere;}
+#controlPanel .pqLinePlugin .pqLineRow.pqLineAnimFrame{grid-template-columns:minmax(0,1fr);width:100%}
+#controlPanel .pqLinePlugin .pqLineAnimFrame .pqLineEditor{justify-content:stretch;min-width:0}
+#controlPanel .pqLinePlugin .pqLineAnimFrame input[type=range]{flex:1 1 0}
+@container(max-width:235px){
+ #controlPanel .pqLinePlugin .pqLineTabs.pqLineTabsFour{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+body[data-theme=dark] #controlPanel .pqLinePlugin .pqLineTabs{
+ background:var(--pqv-ui-soft,#3b334e)!important;border-color:var(--pqLineStroke);
+}
+body[data-theme=dark] #controlPanel .pqLinePlugin .pqLineTabs button[aria-pressed=false]{
+ background:transparent!important;color:var(--pqLineInk);
+}

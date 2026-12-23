@@ -1,9 +1,16 @@
-# PQViewer (Band + DOS)
+# PQViewer Band/DOS
+
+[日本語](README.ja.md) · [Stable](https://mfukudaqed.github.io/PQViewer_Band_DOS/)
+
+A scientific plotting workspace in the PQViewer family.
 
 A browser-based interactive viewer for electronic band structures, density of states (DOS/PDOS), and unfolded band data, which are generated in [OpenMX](https://www.openmx-square.org/).
-The viewer is distributed as a single HTML application and is designed for quick inspection, comparison, analysis, and publication-oriented figure preparation.
+The viewer is a static browser application, designed for quick inspection, comparison, analysis, and publication-oriented figure preparation.
 
 ## Features
+
+- **Shared PQViewer interface**: compact Control Panel, searchable plugins, Quick Access with editable tiles, responsive layout and common Open / View / Export controls.
+- **Data management**: local files, reload where supported, multiple series, OpenMX input and remote-open workflows.
 
 - **Band structure and DOS visualization**
   - Display band structures and DOS side by side.
@@ -61,10 +68,10 @@ Exact parsing behavior depends on the data layout and metadata available in the 
 
 ## Quick start
 
-1. Open the HTML file in a modern web browser.
-2. Drag and drop one or more supported files onto the drop area.
+1. Open the viewer served over HTTP or HTTPS in a modern web browser. For local use, run `python3 -m http.server 8000 --bind 127.0.0.1` in this repository and visit `http://127.0.0.1:8000/`.
+2. Open or drag and drop one or more supported files. The welcome card includes a format guide and tutorial.
 3. Use the **Control Panel** to adjust visibility, style, axes, legends, analysis options, and unfolded-band settings.
-4. Use mouse operations or keyboard shortcuts to inspect the plot.
+4. Use mouse operations or keyboard shortcuts to inspect the plot. Use Quick Access to arrange frequently used tools, and Advanced / Expert to access detailed controls.
 5. Export the result as PNG or save the current state as a JSON configuration file.
 
 No server-side processing is required for normal use. Data are handled in the browser session.
@@ -104,12 +111,7 @@ To restore a session, import the exported JSON configuration file into the viewe
 
 The application is implemented as static HTML, CSS, and JavaScript using HTML5 Canvas. It does not require a backend server.
 
-The bundled HTML may load external resources such as:
-
-- MathJax, for rendering mathematical labels and legends.
-- Web fonts, depending on the selected UI/font settings.
-
-For fully offline use, consider hosting these resources locally or modifying the HTML to remove CDN dependencies.
+MathJax and fonts are used for scientific labels and the interface. See the bundled asset notices for third-party licenses. Remote-open files still require access to their source.
 
 ## Browser compatibility
 
@@ -124,39 +126,20 @@ Large unfolded-band or dense PDOS datasets may require additional memory and ren
 
 ## Repository layout
 
-This repository is designed to be published as a GitHub Pages project site named
-`PQViewer_Band_DOS`.
-
-A recommended repository layout is:
-
 ```text
-PQViewer_Band_DOS/
-├── index.html
-├── README.md
-└── LICENSE
+index.html      Scientific viewer, parsing, analysis and Canvas rendering
+src/ui/         Shared interface and Band/DOS-specific panels
+assets/         Brand, fonts and other UI assets
+docs/           UI design and development notes
+tools/          Existing optional remote-open helper tools
+LICENSE         Mozilla Public License 2.0
 ```
 
-- `index.html`: the main Band + DOS viewer application.
-- `README.md`: documentation for users and developers.
-- `LICENSE`: the Mozilla Public License 2.0 license text.
-
-The viewer is available at:
-
-```text
-https://mfukudaQED.github.io/PQViewer_Band_DOS/
-```
-
+The current stable version is available at [PQViewer Band/DOS](https://mfukudaqed.github.io/PQViewer_Band_DOS/).
 
 ## Deployment
 
-Because the viewer is a static web application, it can be published with any static hosting service, for example:
-
-- GitHub Pages
-- GitLab Pages
-- A university web server
-- Any standard static web host
-
-For GitHub Pages, place the HTML file as `index.html` in the published branch or directory.
+Serve the repository's viewer files as a static site. The Develop candidate includes a manual Pages workflow for the separate `PQViewer_Band_DOS_Develop` repository; it does not publish to Stable.
 
 ## Privacy note
 
