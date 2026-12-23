@@ -31,20 +31,19 @@
   <h2 id="appTitle">PQViewer(Band + DOS)</h2>
   <div id="drop">Drop config / *.BAND / *.BANDDAT* / *.DOS.* / *.PDOS.* / *.unfold_* / OpenMX input (*.dat / *.dat#) here</div>
   <div id="msg"></div>
-  <div class="bar" id="legacyActionBar"><button id="compactTop" type="button" title="Hide title/drop/message area for maximum plot space">Max view</button><button id="resetL">Reset layout</button><button id="resetZ">Reset zoom</button><label class="iconSelect" title="Zoom" aria-label="Zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path><path d="M10.5 7.5v6"></path><path d="M7.5 10.5h6"></path></svg><select id="zoom" aria-label="Zoom"><option value="xy">x + y</option><option value="x">x only</option><option value="y" selected>y only</option></select></label><button id="clearM">Clear marks</button><button id="toggleMarks" class="hidden" style="display:none">Show marked points</button><button id="togglePanel" class="hidden" style="display:none">Hide control panel</button><label id="pngExportRangeStart">PNG scale <select id="pngScale"><option value="2">2x</option><option value="3" selected>3x</option><option value="4">4x</option><option value="6">6x</option></select></label><button id="exportPNG" class="pngBtn" title="Export PNG" aria-label="Export PNG"><svg class="pngIcon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.75 3.5h10.5A2.25 2.25 0 0 1 17.5 5.75v8.5a2.25 2.25 0 0 1-2.25 2.25H4.75A2.25 2.25 0 0 1 2.5 14.25v-8.5A2.25 2.25 0 0 1 4.75 3.5Z"/><path d="M5 13.5l3.05-3.05a1.15 1.15 0 0 1 1.63 0l1.12 1.12 1.72-1.72a1.15 1.15 0 0 1 1.63 0L17 12.7"/><path d="M7.25 7.25h.01"/></svg></button><button id="exportBandPNG" class="pngBtn" title="Export Band PNG" aria-label="Export Band PNG"><svg class="pngIcon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.75 3.5h10.5A2.25 2.25 0 0 1 17.5 5.75v8.5a2.25 2.25 0 0 1-2.25 2.25H4.75A2.25 2.25 0 0 1 2.5 14.25v-8.5A2.25 2.25 0 0 1 4.75 3.5Z"/><path d="M5 13.5l3.05-3.05a1.15 1.15 0 0 1 1.63 0l1.12 1.12 1.72-1.72a1.15 1.15 0 0 1 1.63 0L17 12.7"/><path d="M7.25 7.25h.01"/></svg><span class="pngLetter">B</span></button><button id="exportDosPNG" class="pngBtn" title="Export DOS PNG" aria-label="Export DOS PNG"><svg class="pngIcon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.75 3.5h10.5A2.25 2.25 0 0 1 17.5 5.75v8.5a2.25 2.25 0 0 1-2.25 2.25H4.75A2.25 2.25 0 0 1 2.5 14.25v-8.5A2.25 2.25 0 0 1 4.75 3.5Z"/><path d="M5 13.5l3.05-3.05a1.15 1.15 0 0 1 1.63 0l1.12 1.12 1.72-1.72a1.15 1.15 0 0 1 1.63 0L17 12.7"/><path d="M7.25 7.25h.01"/></svg><span class="pngLetter">D</span></button><button id="exportCfg" class="iconBtn" type="button" title="Export config" aria-label="Export config"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v8"></path><path d="M5.5 8.5L8 11l2.5-2.5"></path><path d="M3.5 14h9"></path><path d="M3.5 14v-2"></path><path d="M12.5 14v-2"></path><circle cx="17" cy="16" r="2.1"></circle><path d="M17 11.5v1.2"></path><path d="M17 19.3v1.2"></path><path d="M12.5 16h1.2"></path><path d="M20.3 16h1.2"></path><path d="M13.8 12.8l.85.85"></path><path d="M19.35 18.35l.85.85"></path><path d="M20.2 12.8l-.85.85"></path><path d="M14.65 18.35l-.85.85"></path></svg></button><button id="shortcutsBtn" type="button">Shortcuts</button><button id="productTourBtn" type="button" class="tourBtn" title="Product tour">Tour</button><input id="importF" type="file" accept=".json,application/json" style="display:none"></div>
+  <div class="bar" id="legacyActionBar"><button id="compactTop" type="button" title="Hide title/drop/message area for maximum plot space">Max view</button><button id="resetL">Reset layout</button><button id="resetZ">Reset zoom</button><label class="iconSelect" title="Zoom" aria-label="Zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path><path d="M10.5 7.5v6"></path><path d="M7.5 10.5h6"></path></svg><select id="zoom" aria-label="Zoom"><option value="xy">x + y</option><option value="x">x only</option><option value="y" selected>y only</option></select></label><button id="clearM">Clear marks</button><button id="toggleMarks" class="hidden" style="display:none">Show marked points</button><button id="togglePanel" class="hidden" style="display:none">Hide control panel</button><label id="pngExportRangeStart">PNG scale <select id="pngScale"><option value="2">2x</option><option value="3" selected>3x</option><option value="4">4x</option><option value="6">6x</option></select></label><button id="exportPNG" class="pngBtn" title="Export PNG" aria-label="Export PNG"><svg class="pngIcon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.75 3.5h10.5A2.25 2.25 0 0 1 17.5 5.75v8.5a2.25 2.25 0 0 1-2.25 2.25H4.75A2.25 2.25 0 0 1 2.5 14.25v-8.5A2.25 2.25 0 0 1 4.75 3.5Z"/><path d="M5 13.5l3.05-3.05a1.15 1.15 0 0 1 1.63 0l1.12 1.12 1.72-1.72a1.15 1.15 0 0 1 1.63 0L17 12.7"/><path d="M7.25 7.25h.01"/></svg></button><button id="exportBandPNG" class="pngBtn" title="Export Band PNG" aria-label="Export Band PNG"><svg class="pngIcon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.75 3.5h10.5A2.25 2.25 0 0 1 17.5 5.75v8.5a2.25 2.25 0 0 1-2.25 2.25H4.75A2.25 2.25 0 0 1 2.5 14.25v-8.5A2.25 2.25 0 0 1 4.75 3.5Z"/><path d="M5 13.5l3.05-3.05a1.15 1.15 0 0 1 1.63 0l1.12 1.12 1.72-1.72a1.15 1.15 0 0 1 1.63 0L17 12.7"/><path d="M7.25 7.25h.01"/></svg><span class="pngLetter">B</span></button><button id="exportDosPNG" class="pngBtn" title="Export DOS PNG" aria-label="Export DOS PNG"><svg class="pngIcon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.75 3.5h10.5A2.25 2.25 0 0 1 17.5 5.75v8.5a2.25 2.25 0 0 1-2.25 2.25H4.75A2.25 2.25 0 0 1 2.5 14.25v-8.5A2.25 2.25 0 0 1 4.75 3.5Z"/><path d="M5 13.5l3.05-3.05a1.15 1.15 0 0 1 1.63 0l1.12 1.12 1.72-1.72a1.15 1.15 0 0 1 1.63 0L17 12.7"/><path d="M7.25 7.25h.01"/></svg><span class="pngLetter">D</span></button><button id="exportCfg" class="iconBtn" type="button" title="Export config" aria-label="Export config"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v8"></path><path d="M5.5 8.5L8 11l2.5-2.5"></path><path d="M3.5 14h9"></path><path d="M3.5 14v-2"></path><path d="M12.5 14v-2"></path><circle cx="17" cy="16" r="2.1"></circle><path d="M17 11.5v1.2"></path><path d="M17 19.3v1.2"></path><path d="M12.5 16h1.2"></path><path d="M20.3 16h1.2"></path><path d="M13.8 12.8l.85.85"></path><path d="M19.35 18.35l.85.85"></path><path d="M20.2 12.8l-.85.85"></path><path d="M14.65 18.35l-.85.85"></path></svg></button><button id="shortcutsBtn" type="button">Shortcuts</button><button id="productTourBtn" type="button" class="tourBtn" title="Tutorial">Tutorial</button><input id="importF" type="file" accept=".json,application/json" style="display:none"></div>
   <div id="main" class="main"><div id="plots" class="plots"><div id="wrap" class="wrap"><div class="plot band"><canvas id="band"></canvas></div><div id="split"></div><div class="plot dos"><canvas id="dos"></canvas></div></div><aside id="marksPanel" class="marks"><h4 class="marksHead"><button id="marksCollapseBtn" class="collapseBtn" type="button" title="Collapse marked points">▶</button> <span class="marksTitle">Marked points</span></h4><div class="marksTools"><label>sort <select id="markSort" title="Marked-point display order"><option value="orderAsc">selection order ↑</option><option value="orderDesc" selected>selection order ↓ / latest first</option><option value="bandAsc">file + band/index ↑</option><option value="bandDesc">file + band/index ↓</option><option value="fileAsc">file/name ↑</option><option value="fileDesc">file/name ↓</option><option value="energyAsc">energy ↑</option><option value="energyDesc">energy ↓</option><option value="xAsc">x/k ↑</option><option value="xDesc">x/k ↓</option><option value="kindAsc">type then selection ↑</option></select></label></div><div id="delta" class="delta">Select two marked points to show differences.</div><div id="markList">No marked points.</div></aside></div>
   <details id="controlPanel" class="panel" open><summary><button id="panelCollapseBtn" class="collapseBtn" type="button" title="Collapse control panel">▶</button> <span id="cpTitle" class="cpTitle">Control Panel</span><label class="summarySel">position <select id="panelPos"><option value="right" selected>right</option></select></label> <button id="grpCollapseAll" type="button" title="Collapse/expand all panels">Collapse all</button></summary><div id="cpTools" class="cpTools"><label>Search sections <input id="cpFilter" class="cpSearch" type="search" placeholder="type: legend, DOS, grid, unfold..." autocomplete="off"></label><button id="cpFilterClear" type="button" class="miniBtn">clear</button><span id="cpFilterStatus" class="ufstatus"></span><div class="cpHint">Filter narrows the Control Panel by section text. Example: type <b>legend</b> to show sections containing legend controls. Clear the box to show all sections.</div></div><div class="grp" id="filePickerPanel"><h4>File Picker</h4><div class="grid"><button id="cpOpenFiles" type="button">Open files</button><label class="hidden">Fallback file input <input id="cpFilePicker" type="file" multiple></label><button id="cpFilePickerReload" type="button">Reload loaded files</button><button id="cpFilePickerClear" type="button">Clear list</button><div id="cpLoadedFileList" class="sumList">No loaded files.</div><div id="cpFilePickerStatus" class="ufstatus">Open files to load them into Viewer. Drag & drop files are also added to this list. In Chromium/Edge, reload reads the latest file content from disk.</div></div></div><div class="grp"><h4>Series Visibility</h4><div id="vis" class="vis">No series loaded.</div></div><div class="grp"><h4>Series Manager</h4><div class="grid"><span class="section">[Band]</span><div id="seriesMgrBand" class="sumList">No Band series loaded.</div><span class="br"></span><button id="seriesBandRefresh" type="button">Refresh Band</button><label>also vary <select id="seriesVaryBandStyle"><option value="none" selected>none: color only</option><option value="line">line</option><option value="point">point</option><option value="linepoint">line/point</option></select></label><span class="br"></span><span class="section">[DOS]</span><div id="seriesMgrDos" class="sumList">No DOS series loaded.</div><span class="br"></span><button id="seriesDosRefresh" type="button">Refresh DOS</button><label>also vary <select id="seriesVaryDosStyle"><option value="none" selected>none: color only</option><option value="line">line</option><option value="point">point</option><option value="linepoint">line/point</option></select></label><span class="br"></span><span class="ufstatus">Band and DOS series are managed separately. Each refresh button reapplies the corresponding also-vary mode to that kind only.</span></div></div><div id="pdosBuilderPanel" class="grp hidden"><h4>PDOS Sum Builder</h4><div class="grid"><div id="pdosSumList" class="sumList">No PDOS series loaded.</div><span class="br"></span><label>sum name <input id="pdosSumName" class="wideInput" value="PDOS selected sum"></label><button id="pdosSumMake" type="button">Create sum</button><div id="pdosSumStatus" class="ufstatus"></div></div></div><div id="ufBuilderPanel" class="grp hidden"><h4>Unfolded Band Sum Builder</h4><div class="grid"><div id="ufSumList" class="sumList">No unfolded file loaded.</div><span class="br"></span><label>sum name <input id="ufSumName" class="wideInput" value="Unfold selected sum"></label><button id="ufSumMake" type="button">Create unfolded sum</button><div id="ufSumStatus" class="ufstatus"></div></div></div><div id="ufPanel" class="grp hidden"><h4>Unfolded Band</h4><div class="grid"><label><input id="ufEnable" type="checkbox"> overlay</label><label>target <select id="ufTarget" class="ufselect"></select></label><span class="br"></span><div id="ufVis" class="sumList">No unfolded file loaded.</div><span class="br"></span><label>source <select id="ufSource"><option value="single">single column</option><option value="group" selected>metadata group</option><option value="rule">rule selection</option></select></label><label class="ufSrc ufSrcSingle">column <input id="ufColumn" type="number" min="3" step="1" value="3"></label><label class="ufSrc ufSrcGroup">group <select id="ufGroup" class="ufselect"></select></label><label class="ufSrc ufSrcRule">species <input id="ufRuleSpecies" class="ufwide" list="ufSpeciesList" value="all"></label><label class="ufSrc ufSrcRule">atoms <input id="ufRuleAtoms" class="ufwide" list="ufAtomsList" value="all"></label><label class="ufSrc ufSrcRule">shells <input id="ufRuleShells" class="ufwide" list="ufShellsList" value="all"></label><label class="ufSrc ufSrcRule">orbitals <input id="ufRuleOrbitals" class="ufwide" list="ufOrbitalsList" value="all"></label><button class="helpBtn ufSrc ufSrcRule" type="button" data-help-key="ruleSelection">?</button><span class="br"></span><div id="ufRuleChoices" class="ufHint ufSrc ufSrcRule">Available choices are shown after metadata is loaded.</div><datalist id="ufSpeciesList"></datalist><datalist id="ufAtomsList"></datalist><datalist id="ufShellsList"></datalist><datalist id="ufOrbitalsList"></datalist><span class="br"></span><label>mode <select id="ufMode"><option value="map" selected>intensity map</option><option value="scatter">scatter</option><option value="both">scatter + intensity map</option></select></label><button class="helpBtn" type="button" data-help-key="imMode">?</button><span class="br"></span><div class="ufSubsec ufSubsecCollapsed ufModeOnly" id="ufIntensitySection"><div class="ufSubsecHead"><button class="ufSubsecToggle" type="button">▶</button><span>[Intensity map]</span></div><div class="ufSubsecBody"><label>colormap <select id="ufCmap"><option value="grayscale">grayscale</option><option value="blue-white-red">blue-white-red</option><option value="viridis-like">viridis-like</option><option value="inferno-like" selected>inferno-like</option></select></label><button class="helpBtn" type="button" data-help-key="imCmap">?</button><label><input id="ufColorbarShow" type="checkbox" checked> colorbar</label><label>label <input id="ufColorbarLabel" title="MathJax: use $...$ or \( ... \). Plain underscores outside math are not treated as math." class="ufwide" value="Intensity"></label><button class="helpBtn" type="button" data-help-key="colorbar">?</button><label>broadening <select id="ufBroad"><option value="lorentzian" selected>Lorentzian</option><option value="gaussian">Gaussian</option></select></label><button class="helpBtn" type="button" data-help-key="imBroad">?</button><label>brightness <input id="ufMapGain" type="number" min="0.1" step="0.1" value="7"></label><button class="helpBtn" type="button" data-help-key="imBrightness">?</button><label>E width <input id="ufMapWidth" type="number" min="0" step="0.01" value="0.03"></label><label>k width <input id="ufMapKWidth" type="number" min="0" step="0.001" value="0.03"></label><button class="helpBtn" type="button" data-help-key="imWidth">?</button><span class="br"></span><label>k grid <input id="ufKgrid" type="number" min="16" step="16" value="600"></label><label>E grid <input id="ufEgrid" type="number" min="16" step="16" value="600"></label><button class="helpBtn" type="button" data-help-key="imGrid">?</button><label><input id="ufMapUseView" type="checkbox" checked> use zoom range</label><button class="helpBtn" type="button" data-help-key="imUseView">?</button><span class="br"></span><label>k min <input id="ufMapKmin" type="number" step="0.01"></label><label>k max <input id="ufMapKmax" type="number" step="0.01"></label><label>E min <input id="ufMapEmin" type="number" step="0.01"></label><label>E max <input id="ufMapEmax" type="number" step="0.01"></label><button class="helpBtn" type="button" data-help-key="imManualRange">?</button><span class="br"></span><label>scale <select id="ufColorScale"><option value="linear">linear</option><option value="sqrt" selected>sqrt</option><option value="log">log</option><option value="power">power-law</option></select></label><button class="helpBtn" type="button" data-help-key="imScale">?</button><label>power <input id="ufColorPower" type="number" min="0.01" step="0.05" value="0.5"></label><label>alpha <input id="ufMapAlpha" type="number" min="0" max="1" step="0.05" value="0.95"></label><button class="helpBtn" type="button" data-help-key="imAlpha">?</button></div></div><div class="ufSubsec ufSubsecCollapsed ufModeOnly" id="ufScatterSection"><div class="ufSubsecHead"><button class="ufSubsecToggle" type="button">▶</button><span>[scatter]</span></div><div class="ufSubsecBody"><label>size min <input id="ufSizeMin" type="number" min="0" step="0.5" value="1.5"></label><button class="helpBtn" type="button" data-help-key="sizeMin">?</button><label>size max <input id="ufSizeMax" type="number" min="0" step="0.5" value="5"></label><button class="helpBtn" type="button" data-help-key="sizeMax">?</button><label>alpha min <input id="ufAlphaMin" type="number" min="0" max="1" step="0.05" value="0.10"></label><button class="helpBtn" type="button" data-help-key="alphaMin">?</button><label>alpha max <input id="ufAlphaMax" type="number" min="0" max="1" step="0.05" value="0.95"></label><button class="helpBtn" type="button" data-help-key="alphaMax">?</button><label>cutoff <input id="ufCut" type="number" min="0" step="0.01" value="0.02"></label><button class="helpBtn" type="button" data-help-key="cutoff">?</button><label>gamma <input id="ufGamma" type="number" min="0.1" step="0.1" value="0.5"></label><button class="helpBtn" type="button" data-help-key="gamma">?</button><span class="br"></span><label>normalize <select id="ufNorm"><option value="none" selected>none</option><option value="global-max">global max</option></select></label><button class="helpBtn" type="button" data-help-key="normalize">?</button><label>color <input id="ufColor" type="color" value="#0000ff"></label><label>marker <select id="ufMarker"><option value="circle-filled" selected>circle filled</option><option value="circle-open">circle open</option><option value="square-filled">square filled</option><option value="square-open">square open</option><option value="triangle-filled">triangle filled</option><option value="triangle-open">triangle open</option><option value="diamond-filled">diamond filled</option><option value="diamond-open">diamond open</option><option value="cross">cross</option><option value="plus">plus</option></select></label><label><input id="ufColorW" type="checkbox"> color by weight</label><button class="helpBtn" type="button" data-help-key="colorByWeight">?</button><label><input id="ufBg" type="checkbox" checked> gray background</label><button class="helpBtn" type="button" data-help-key="grayBackground">?</button></div></div><label>E offset <input id="ufEoff" type="number" step="0.01" value="0"></label><button class="helpBtn" type="button" data-help-key="eOffset">?</button><label>k scale <input id="ufKscale" type="number" step="0.01" value="1"></label><button class="helpBtn" type="button" data-help-key="kScale">?</button><label>k offset <input id="ufKoff" type="number" step="0.01" value="0"></label><button class="helpBtn" type="button" data-help-key="kOffset">?</button><button id="ufExportMeta" class="hidden" type="button" aria-hidden="true" tabindex="-1">Export metadata</button><div id="ufStatus" class="ufstatus">No unfolded file loaded.</div></div></div><div id="seriesStylePanel" class="grp"><h4>Series / Line / Point Controls</h4><div class="grid"><label>Target <select id="target"></select></label><label>Legend text <input id="legendText" title="MathJax: use $...$ or \( ... \). Plain underscores outside math are not treated as math."></label></div><div class="grid"><div class="subgrp"><span class="subTitle">&lt;Line&gt;</span><label>color <input id="lc" type="color" value="#ff0000"></label><label>width <input id="lineWidth" class="miniNum" type="number" min="0" step="0.1" value="1.5"></label><label>style <select id="ld"><option value="solid">solid</option><option value="none">none</option><option value="dash">dash</option><option value="dot">dot</option><option value="dashdot">dash-dot</option></select></label><label>dash <input id="lineDashLength" class="miniNum" type="number" min="0" step="0.5" value="8"></label><label>gap <input id="lineGapLength" class="miniNum" type="number" min="0" step="0.5" value="4"></label><label>dot <input id="lineDotLength" class="miniNum" type="number" min="0" step="0.5" value="2"></label><label>DOS spin colors <select id="spinMode"><option value="redblue" selected>red / blue</option><option value="same">same color</option></select></label></div><div class="subgrp"><span class="subTitle">&lt;Point&gt;</span><label>style <select id="ps"><option value="none">none</option><option value="circle">circle filled</option><option value="circle-open">circle open</option><option value="rect">square filled</option><option value="rect-open">square open</option><option value="triangle">triangle filled</option><option value="triangle-open">triangle open</option><option value="diamond">diamond filled</option><option value="diamond-open">diamond open</option><option value="plus">plus</option><option value="cross">cross</option></select></label><label>size <input id="pr" class="miniNum" type="number" min="0" step="0.5" value="3"></label></div></div></div><div id="analysisPanel" class="grp"><h4>Analysis</h4><div class="grid analysisGrid"><div id="gapPanel" class="subgrp analysisBlock hidden"><span id="gapSection" class="section analysisSection">[Band Gap Analysis]</span><button id="gapAnalyze" type="button">Analyze visible bands</button><button id="gapMark" type="button">Mark VBM/CBM</button><div id="gapResult" class="analysisBox">No analysis yet.</div></div><div id="dosIntPanel" class="subgrp analysisBlock hidden"><span id="dosIntSection" class="section analysisSection">[DOS / PDOS Integration]</span><label>target <select id="dosIntTarget" class="ufselect"><option value="all">All visible DOS/PDOS</option></select></label><label>E min <input id="dosIntEmin" class="miniInput" type="number" step="0.01" value="-1"></label><label>E max <input id="dosIntEmax" class="miniInput" type="number" step="0.01" value="0"></label><button id="dosIntegrate" type="button">Integrate</button><div id="dosIntResult" class="analysisBox">No integration yet.</div></div><div id="energyZeroPanel" class="subgrp analysisBlock"><span id="energyShiftSection" class="section analysisSection">[Energy shift]</span><label>target <select id="energyZeroTarget" class="ufselect"><option value="all">All</option></select></label><label>E zero <input id="fermiInput" class="medNum" type="number" step="0.001" value="0"></label><button id="fermiFromMarks" type="button">Use selected mark E</button><button id="fermiReset" type="button">Reset target</button><button id="fermiClearOverrides" type="button">Clear file overrides</button></div><div id="mousePanel" class="subgrp analysisBlock"><span id="mouseSection" class="section analysisSection">[Mouse]</span><label><input id="crosshairEnable" type="checkbox" checked> crosshair</label><div id="cursorReadout" class="cursorReadout">Cursor: outside plot</div></div></div></div><div class="grp"><h4>Graph Details</h4><div class="grid"><span class="section">[Band+DOS]</span><label>All line width <input id="allLW" type="number" min="0" step="0.1" value="1.5"></label><span class="br"></span><div class="subgrp"><span class="subTitle">&lt;Band+DOS: y range&gt;</span><label><input id="bdYRangeSync" type="checkbox" checked> sync</label><label>Y min <input id="ymin" type="number" step="0.1" value="-10"></label><label>Y max <input id="ymax" type="number" step="0.1" value="10"></label></div><div class="subgrp"><span class="subTitle">&lt;DOS: x range&gt;</span><label>x min <input id="dxmin" type="number" step="0.1"></label><label>x max <input id="dxmax" type="number" step="0.1"></label></div><input id="yTickStep" type="hidden"><input id="yTickDec" type="hidden" value="1"><input id="yMinorTicks" type="hidden" value="0"><input id="yMinorTickStep" type="hidden"><div class="subgrp"><span class="subTitle">&lt;y axis&gt;</span><label><input id="yAxisSync" type="checkbox" checked> sync yticks</label><label><input id="bdYt" type="checkbox" checked> y ticks</label><label>y tick step <input id="bdYTickStep" type="number" min="0" step="0.1"></label><label>y tick decimals <input id="bdYTickDec" type="number" min="0" max="8" value="1"></label><label>myticks <input id="bdYMinorTicks" type="number" min="0" step="1" value="0"></label><label>my step <input id="bdYMinorTickStep" type="number" min="0" step="0.1"></label></div><div class="subgrp"><span class="subTitle">&lt;y grid&gt;</span><label><input id="yGridSync" type="checkbox" checked> sync</label><label><input id="yGrid" type="checkbox" checked> show</label><label>color <input id="yGridColor" class="colorInput" type="color" value="#dddddd"></label><label>width <input id="yGridWidth" class="miniNum" type="number" min="0" step="0.1" value="1"></label><label>style <select id="yGridDash"><option value="solid">solid</option><option value="dash">dash</option><option value="dot">dot</option><option value="dashdot">dash-dot</option></select></label><label>dash <input id="yGridDashLength" class="miniNum" type="number" min="0" step="0.5" value="8"></label><label>gap <input id="yGridGapLength" class="miniNum" type="number" min="0" step="0.5" value="4"></label><label>dot <input id="yGridDotLength" class="miniNum" type="number" min="0" step="0.5" value="2"></label></div><div class="subgrp"><span class="subTitle">&lt;y zero line&gt;</span><label><input id="yZeroLineSync" type="checkbox" checked> sync</label><label><input id="zeroLineShow" type="checkbox" checked> show</label><label>color <input id="zeroLineColor" class="colorInput" type="color" value="#000000"></label><label>width <input id="zeroLineWidth" class="miniNum" type="number" min="0" step="0.1" value="1"></label><label>style <select id="zeroLineDash"><option value="solid">solid</option><option value="dash" selected>dash</option><option value="dot">dot</option><option value="dashdot">dash-dot</option></select></label><label>dash <input id="zeroLineDashLength" class="miniNum" type="number" min="0" step="0.5" value="5"></label><label>gap <input id="zeroLineGapLength" class="miniNum" type="number" min="0" step="0.5" value="4"></label><label>dot <input id="zeroLineDotLength" class="miniNum" type="number" min="0" step="0.5" value="2"></label></div></div><div class="grid gline"><span class="section">[Band]</span><div class="subgrp"><span class="subTitle">&lt;x range&gt;</span><label>x min <input id="bXMin" type="number" step="0.1"></label><label>x max <input id="bXMax" type="number" step="0.1"></label></div><div class="subgrp"><span class="subTitle">&lt;y range&gt;</span><label>Y min <input id="bYMin" type="number" step="0.1" value="-10"></label><label>Y max <input id="bYMax" type="number" step="0.1" value="10"></label></div><div class="subgrp"><span class="subTitle">&lt;x axis&gt;</span><label><input id="bxlS" type="checkbox"> x label <input id="bxl" title="MathJax: use $...$ or \( ... \). Plain underscores outside math are not treated as math." value="Band"></label><label><input id="bxt" type="checkbox" checked> x ticks</label><label>x tick step <input id="bTickStep" type="number" min="0" step="0.1"></label><label>x tick decimals <input id="bTickDec" type="number" min="0" max="8" value="1"></label><label>mxticks <input id="bMinorTicks" type="number" min="0" step="1" value="0"></label><label>mx step <input id="bMinorTickStep" type="number" min="0" step="0.1"></label></div><div class="subgrp"><span class="subTitle">&lt;y axis&gt;</span><label><input id="bylS" type="checkbox" checked> y label <input id="byl" title="MathJax: use $...$ or \( ... \). Plain underscores outside math are not treated as math." value="Energy (eV)"></label><label><input id="byt" type="checkbox" checked> y ticks</label><label>y tick step <input id="bYTickStep" type="number" min="0" step="0.1"></label><label>y tick decimals <input id="bYTickDec" type="number" min="0" max="8" value="1"></label><label>myticks <input id="bYMinorTicks" type="number" min="0" step="1" value="0"></label><label>my step <input id="bYMinorTickStep" type="number" min="0" step="0.1"></label></div><div class="subgrp"><span class="subTitle">&lt;k-label lines&gt;</span><button id="editKpts" type="button">Edit k labels</button><button class="helpBtn" type="button" data-help-key="kLabelEditor">?</button><label><input id="bKLabelShow" type="checkbox" checked> show</label><label>color <input id="bKLabelColor" class="colorInput" type="color" value="#dddddd"></label><label>width <input id="bKLabelWidth" class="miniNum" type="number" min="0" step="0.1" value="1"></label><label>style <select id="bKLabelDash"><option value="solid">solid</option><option value="dash">dash</option><option value="dot">dot</option><option value="dashdot">dash-dot</option></select></label><label>dash <input id="bKLabelDashLength" class="miniNum" type="number" min="0" step="0.5" value="8"></label><label>gap <input id="bKLabelGapLength" class="miniNum" type="number" min="0" step="0.5" value="4"></label><label>dot <input id="bKLabelDotLength" class="miniNum" type="number" min="0" step="0.5" value="2"></label></div><div class="subgrp"><span class="subTitle">&lt;x grid&gt;</span><label><input id="bGrid" type="checkbox" checked> show</label><label>color <input id="bGridColor" class="colorInput" type="color" value="#dddddd"></label><label>width <input id="bGridWidth" class="miniNum" type="number" min="0" step="0.1" value="1"></label><label>style <select id="bGridDash"><option value="solid">solid</option><option value="dash">dash</option><option value="dot">dot</option><option value="dashdot">dash-dot</option></select></label><label>dash <input id="bGridDashLength" class="miniNum" type="number" min="0" step="0.5" value="8"></label><label>gap <input id="bGridGapLength" class="miniNum" type="number" min="0" step="0.5" value="4"></label><label>dot <input id="bGridDotLength" class="miniNum" type="number" min="0" step="0.5" value="2"></label></div><div class="subgrp"><span class="subTitle">&lt;y grid&gt;</span><label><input id="bYGrid" type="checkbox" checked> show</label><label>color <input id="bYGridColor" class="colorInput" type="color" value="#dddddd"></label><label>width <input id="bYGridWidth" class="miniNum" type="number" min="0" step="0.1" value="1"></label><label>style <select id="bYGridDash"><option value="solid">solid</option><option value="dash">dash</option><option value="dot">dot</option><option value="dashdot">dash-dot</option></select></label><label>dash <input id="bYGridDashLength" class="miniNum" type="number" min="0" step="0.5" value="8"></label><label>gap <input id="bYGridGapLength" class="miniNum" type="number" min="0" step="0.5" value="4"></label><label>dot <input id="bYGridDotLength" class="miniNum" type="number" min="0" step="0.5" value="2"></label></div><div class="subgrp"><span class="subTitle">&lt;Legend&gt;</span><label><input id="bLegendShow" type="checkbox"> show</label><label>font size <input id="bLegendSize" class="miniNum" type="number" min="6" value="16"></label><label><input id="bLegendBox" type="checkbox" checked> white box</label><label>box w <input id="bLegendW" class="miniNum" type="number" min="0" step="1"></label><label>box h <input id="bLegendH" class="miniNum" type="number" min="0" step="1"></label><label>pad <input id="bLegendPad" class="miniNum" type="number" min="0" step="1" value="10"></label><label>pos x <input id="bLegendPosX" type="range" min="0" max="0" step="1" value="0"></label><label>pos y <input id="bLegendPosY" type="range" min="0" max="0" step="1" value="0"></label><label>box color <input id="bLegendBoxColor" class="colorInput" type="color" value="#ffffff"></label><label>alpha <input id="bLegendBoxAlpha" class="miniNum" type="number" min="0" max="1" step="0.05" value="1"></label></div><div class="subgrp"><span class="subTitle">&lt;Label&gt;</span><label><input id="bPanelLabelShow" type="checkbox"> show</label><label>text <input id="bPanelLabelText" title="MathJax: use $...$ or \( ... \). Plain underscores outside math are not treated as math." value="(a)"></label><label>font <select id="bPanelLabelFont"><option value="Times New Roman" selected>Times New Roman</option><option value="Arial">Arial</option><option value="Consolas">Consolas</option><option value="Nunito">Nunito</option><option value="Cascadia Code">Cascadia Code</option><option value="Fredoka">Fredoka</option><option value="serif">serif</option><option value="sans-serif">sans-serif</option><option value="monospace">monospace</option></select></label><label>size <input id="bPanelLabelSize" class="miniNum" type="number" min="6" value="22"></label></div><div class="subgrp"><span class="subTitle">&lt;y zero line&gt;</span><label><input id="bZeroLineShow" type="checkbox" checked> show</label><label>color <input id="bZeroLineColor" class="colorInput" type="color" value="#000000"></label><label>width <input id="bZeroLineWidth" class="miniNum" type="number" min="0" step="0.1" value="1"></label><label>style <select id="bZeroLineDash"><option value="solid">solid</option><option value="dash" selected>dash</option><option value="dot">dot</option><option value="dashdot">dash-dot</option></select></label><label>dash <input id="bZeroLineDashLength" class="miniNum" type="number" min="0" step="0.5" value="5"></label><label>gap <input id="bZeroLineGapLength" class="miniNum" type="number" min="0" step="0.5" value="4"></label><label>dot <input id="bZeroLineDotLength" class="miniNum" type="number" min="0" step="0.5" value="2"></label></div></div><div class="grid gline"><span class="section">[DOS]</span><div class="subgrp"><span class="subTitle">&lt;x range&gt;</span><label>x min <input id="dXMin" type="number" step="0.1"></label><label>x max <input id="dXMax" type="number" step="0.1"></label></div><div class="subgrp"><span class="subTitle">&lt;y range&gt;</span><label>Y min <input id="dYMin" type="number" step="0.1" value="-10"></label><label>Y max <input id="dYMax" type="number" step="0.1" value="10"></label></div><div class="subgrp"><span class="subTitle">&lt;x axis&gt;</span><label><input id="dxlS" type="checkbox"> x label <input id="dxl" title="MathJax: use $...$ or \( ... \). Plain underscores outside math are not treated as math." value="DOS"></label><label><input id="dxt" type="checkbox" checked> x ticks</label><label>x tick step <input id="dTickStep" type="number" min="0" step="0.1"></label><label>x tick decimals <input id="dTickDec" type="number" min="0" max="8" value="1"></label><label>mxticks <input id="dMinorTicks" type="number" min="0" step="1" value="0"></label><label>mx step <input id="dMinorTickStep" type="number" min="0" step="0.1"></label></div><div class="subgrp"><span class="subTitle">&lt;y axis&gt;</span><label><input id="dylS" type="checkbox"> y label <input id="dyl" title="MathJax: use $...$ or \( ... \). Plain underscores outside math are not treated as math." value="Energy (eV)"></label><label><input id="dyt" type="checkbox" checked> y ticks</label><label>y tick step <input id="dYTickStep" type="number" min="0" step="0.1"></label><label>y tick decimals <input id="dYTickDec" type="number" min="0" max="8" value="1"></label><label>myticks <input id="dYMinorTicks" type="number" min="0" step="1" value="0"></label><label>my step <input id="dYMinorTickStep" type="number" min="0" step="0.1"></label></div><div class="subgrp"><span class="subTitle">&lt;x grid&gt;</span><label><input id="dGrid" type="checkbox" checked> show</label><label>color <input id="dGridColor" class="colorInput" type="color" value="#dddddd"></label><label>width <input id="dGridWidth" class="miniNum" type="number" min="0" step="0.1" value="1"></label><label>style <select id="dGridDash"><option value="solid">solid</option><option value="dash">dash</option><option value="dot">dot</option><option value="dashdot">dash-dot</option></select></label><label>dash <input id="dGridDashLength" class="miniNum" type="number" min="0" step="0.5" value="8"></label><label>gap <input id="dGridGapLength" class="miniNum" type="number" min="0" step="0.5" value="4"></label><label>dot <input id="dGridDotLength" class="miniNum" type="number" min="0" step="0.5" value="2"></label></div><div class="subgrp"><span class="subTitle">&lt;y grid&gt;</span><label><input id="dYGrid" type="checkbox" checked> show</label><label>color <input id="dYGridColor" class="colorInput" type="color" value="#dddddd"></label><label>width <input id="dYGridWidth" class="miniNum" type="number" min="0" step="0.1" value="1"></label><label>style <select id="dYGridDash"><option value="solid">solid</option><option value="dash">dash</option><option value="dot">dot</option><option value="dashdot">dash-dot</option></select></label><label>dash <input id="dYGridDashLength" class="miniNum" type="number" min="0" step="0.5" value="8"></label><label>gap <input id="dYGridGapLength" class="miniNum" type="number" min="0" step="0.5" value="4"></label><label>dot <input id="dYGridDotLength" class="miniNum" type="number" min="0" step="0.5" value="2"></label></div><div class="subgrp"><span class="subTitle">&lt;Legend&gt;</span><label><input id="dLegendShow" type="checkbox"> show</label><label>font size <input id="dLegendSize" class="miniNum" type="number" min="6" value="14"></label><label><input id="dLegendBox" type="checkbox" checked> white box</label><label>box w <input id="dLegendW" class="miniNum" type="number" min="0" step="1"></label><label>box h <input id="dLegendH" class="miniNum" type="number" min="0" step="1"></label><label>pad <input id="dLegendPad" class="miniNum" type="number" min="0" step="1" value="10"></label><label>pos x <input id="dLegendPosX" type="range" min="0" max="0" step="1" value="0"></label><label>pos y <input id="dLegendPosY" type="range" min="0" max="0" step="1" value="0"></label><label>box color <input id="dLegendBoxColor" class="colorInput" type="color" value="#ffffff"></label><label>alpha <input id="dLegendBoxAlpha" class="miniNum" type="number" min="0" max="1" step="0.05" value="1"></label></div><div class="subgrp"><span class="subTitle">&lt;Label&gt;</span><label><input id="dPanelLabelShow" type="checkbox"> show</label><label>text <input id="dPanelLabelText" title="MathJax: use $...$ or \( ... \). Plain underscores outside math are not treated as math." value="(b)"></label><label>font <select id="dPanelLabelFont"><option value="Times New Roman" selected>Times New Roman</option><option value="Arial">Arial</option><option value="Consolas">Consolas</option><option value="Nunito">Nunito</option><option value="Cascadia Code">Cascadia Code</option><option value="Fredoka">Fredoka</option><option value="serif">serif</option><option value="sans-serif">sans-serif</option><option value="monospace">monospace</option></select></label><label>size <input id="dPanelLabelSize" class="miniNum" type="number" min="6" value="22"></label></div><div class="subgrp"><span class="subTitle">&lt;x zero line&gt;</span><label><input id="dZeroLineShow" type="checkbox" checked> show</label><label>color <input id="dZeroLineColor" class="colorInput" type="color" value="#000000"></label><label>width <input id="dZeroLineWidth" class="miniNum" type="number" min="0" step="0.1" value="1"></label><label>style <select id="dZeroLineDash"><option value="solid">solid</option><option value="dash" selected>dash</option><option value="dot">dot</option><option value="dashdot">dash-dot</option></select></label><label>dash <input id="dZeroLineDashLength" class="miniNum" type="number" min="0" step="0.5" value="5"></label><label>gap <input id="dZeroLineGapLength" class="miniNum" type="number" min="0" step="0.5" value="4"></label><label>dot <input id="dZeroLineDotLength" class="miniNum" type="number" min="0" step="0.5" value="2"></label></div><div class="subgrp"><span class="subTitle">&lt;y zero line&gt;</span><label><input id="dYZeroLineShow" type="checkbox" checked> show</label><label>color <input id="dYZeroLineColor" class="colorInput" type="color" value="#000000"></label><label>width <input id="dYZeroLineWidth" class="miniNum" type="number" min="0" step="0.1" value="1"></label><label>style <select id="dYZeroLineDash"><option value="solid">solid</option><option value="dash" selected>dash</option><option value="dot">dot</option><option value="dashdot">dash-dot</option></select></label><label>dash <input id="dYZeroLineDashLength" class="miniNum" type="number" min="0" step="0.5" value="5"></label><label>gap <input id="dYZeroLineGapLength" class="miniNum" type="number" min="0" step="0.5" value="4"></label><label>dot <input id="dYZeroLineDotLength" class="miniNum" type="number" min="0" step="0.5" value="2"></label></div></div><div class="grid gline"><span class="section">[Colors/Font]</span><div class="subgrp"><span class="subTitle">&lt;Colors&gt;</span><label>theme <select id="themePreset"><option value="custom" selected>custom</option><option value="light">light</option><option value="dark">dark</option></select></label><label>background <input id="bgColor" class="colorInput" type="color" value="#ffffff"></label><label>Band plot area <input id="bPlotBgColor" class="colorInput" type="color" value="#ffffff"></label><label>DOS plot area <input id="dPlotBgColor" class="colorInput" type="color" value="#ffffff"></label><label>text/axis <input id="textColor" class="colorInput" type="color" value="#333333"></label></div><div class="subgrp"><span class="subTitle">&lt;Font&gt;</span><label>UI font <select id="uiFont"><option value="Times New Roman" selected>Times New Roman</option><option value="Arial">Arial</option><option value="Consolas">Consolas</option><option value="Nunito">Nunito</option><option value="Cascadia Code">Cascadia Code</option><option value="Fredoka">Fredoka</option><option value="system">system UI</option><option value="sans-serif">sans-serif</option><option value="serif">serif</option><option value="monospace">monospace</option><option value="Comic Sans MS">Comic Sans MS</option><option value="Sniglet">Sniglet regular</option><option value="Sniglet-800">Sniglet extra bold</option><option value="cursive">cursive</option><option value="fantasy">fantasy</option></select></label><label>UI font size <input id="uiFontSize" class="miniNum" type="number" min="8" max="48" step="1" value="14"></label><label>Font <select id="ff"><option value="Times New Roman">Times New Roman</option><option value="Arial">Arial</option><option value="serif">serif</option><option value="sans-serif">sans-serif</option><option value="monospace">monospace</option></select></label><label>Label font size <input id="lfs" type="number" min="6" value="24"></label><label>Tick font size <input id="tfs" type="number" min="6" value="16"></label></div></div></div></details></div><div id="tip" class="tip"></div><div id="helpTip" class="helpTip"></div><div id="phase4Modal" class="modalBackdrop"><div class="modalBox"><div id="phase4ModalContent"></div><div class="modalBtns"><button id="phase4ModalClose" type="button">Close</button></div></div></div>
 
 <div id="tourOverlay" aria-hidden="true">
   <div id="tourBackdrop"></div>
   <div id="tourSpotlight"></div>
-  <div id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
-    <div class="tourMeta" id="tourStepMeta"></div>
+  <div id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText" tabindex="-1">
+    <div class="tourHeader"><div class="tourMeta" id="tourStepMeta"></div><button id="tourSkip" type="button" aria-label="Close Tutorial">×</button></div>
+    <div id="tourProgress" role="progressbar" aria-label="Tutorial progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="tourProgressBar"></div></div>
     <h3 id="tourTitle"></h3>
     <p id="tourText"></p>
-    <div id="tourProgress"><div id="tourProgressBar"></div></div>
     <div class="tourBtns">
-      <button id="tourSkip" class="tourSkip" type="button">終了</button>
       <button id="tourPrev" type="button">戻る</button>
       <button id="tourNext" type="button">次へ</button>
     </div>
@@ -1500,312 +1499,161 @@ body.pqvResizing,body.pqvResizing *{user-select:none!important}.pqvPopoutWrap .p
 
 
 <style id="pqvProductTourCleanStyle">
-/* PQV_PRODUCT_TOUR_CLEAN_V1
-   Single product-tour implementation. Older tour styles/scripts are removed. */
-.tourBtn{
-  background:rgba(238,246,255,.94);
-  border-color:#8bb8e8;
-  color:#064b8e;
-  font-weight:700;
-}
-#tourOverlay{
-  position:fixed;
-  inset:0;
-  display:none;
-  z-index:7000!important;
-  pointer-events:none;
-}
-#tourOverlay.show{
-  display:block;
-}
-#tourBackdrop{
-  position:fixed;
-  inset:0;
-  background:transparent;
-  pointer-events:auto;
-  z-index:7001!important;
-}
-#tourSpotlight{
-  position:fixed!important;
-  border:3px solid #ffd54a;
-  border-radius:12px;
-  box-shadow:0 0 0 9999px rgba(0,0,0,.48),0 0 22px rgba(255,213,74,.95);
-  pointer-events:none;
-  background:transparent;
-  transition:left .18s ease,top .18s ease,width .18s ease,height .18s ease;
-  z-index:7002!important;
-}
-#tourCard{
-  position:fixed!important;
-  max-width:min(420px,calc(100vw - 28px));
-  background:#fff;
-  color:#222;
-  border:1px solid #777;
-  border-radius:12px;
-  box-shadow:0 8px 26px rgba(0,0,0,.30);
-  padding:14px 16px;
-  font:14px sans-serif;
-  line-height:1.55;
-  pointer-events:auto;
-  transition:left .18s ease,top .18s ease;
-  z-index:7003!important;
-}
-#tourCard h3{
-  margin:0 0 6px;
-  font-size:17px;
-}
-#tourCard p{
-  margin:6px 0 10px;
-}
-#tourCard .tourMeta{
-  font-size:12px;
-  color:#555;
-  margin-bottom:6px;
-}
-#tourCard .tourBtns{
-  display:flex;
-  gap:8px;
-  justify-content:flex-end;
-  align-items:center;
-  flex-wrap:wrap;
-  margin-top:10px;
-}
-#tourCard .tourBtns button{
-  font-size:13px;
-}
-#tourCard .tourSkip{
-  margin-right:auto;
-}
-#tourProgress{
-  height:5px;
-  background:#eee;
-  border-radius:999px;
-  overflow:hidden;
-  margin:8px 0 4px;
-}
-#tourProgressBar{
-  height:100%;
-  width:0;
-  background:#1976d2;
-}
-.tourPulse{
-  outline:2px solid #ffd54a!important;
-  outline-offset:2px!important;
-}
-#tourOverlay.pqvTourStarting #tourSpotlight,
-#tourOverlay.pqvTourStarting #tourCard{
-  visibility:hidden!important;
-  opacity:0!important;
-}
-@media (max-width:700px){
-  #tourCard{font-size:13px;}
-  .tourBtn{padding:4px 6px;}
-}
+/* Tutorial follows the common PQViewer theme and proportional UI sizing. */
+#tourOverlay{position:fixed;inset:0;display:none;z-index:7000;pointer-events:none}
+#tourOverlay.show{display:block}
+#tourBackdrop{position:absolute;inset:0;pointer-events:auto;background:transparent}
+#tourSpotlight{position:fixed;box-sizing:border-box;border:2px solid var(--pqv-ui-accent,#7226dc);border-radius:9px;box-shadow:0 0 0 9999px #21182f75,0 0 0 3px #fff9;pointer-events:none}
+#tourCard{position:fixed;box-sizing:border-box;width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--pqv-ui-line,#d6d7e9);border-radius:14px;background:var(--pqv-ui-surface,#fff);color:var(--pqv-ui-text,#19172c);box-shadow:0 12px 36px #1c153344;padding:14px;font:var(--uiFontSize,14px)/1.5 var(--uiFont,system-ui,sans-serif);pointer-events:auto}
+#tourCard h3{font:700 1.15em/1.3 var(--uiFont,system-ui,sans-serif);margin:4px 0 6px;color:inherit}
+#tourCard p{margin:0 0 12px;color:inherit}
+#tourCard .tourMeta{font-size:.82em;font-weight:600;color:var(--pqv-ui-muted,#776e89)}
+#tourHeader{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#tourCard .tourBtns{display:flex;justify-content:flex-end;gap:6px;align-items:center;margin-top:10px}
+#tourCard .tourBtns button{box-sizing:border-box;border:1px solid var(--pqv-ui-line,#d6d7e9);background:var(--pqv-ui-surface,#fff);color:inherit;border-radius:7px;min-height:2em;padding:4px .8em;font:600 .92em/1.2 var(--uiFont,system-ui);cursor:pointer}
+#tourCard .tourBtns button:disabled{opacity:.42;cursor:default}
+#tourCard #tourNext{background:var(--pqv-ui-accent,#7226dc);border-color:transparent;color:#fff}
+body:has(#themePreset option[value="dark"]:checked) #tourCard #tourNext{color:#21182f}
+#tourCard #tourSkip{border:0;background:transparent;color:var(--pqv-ui-muted,#776e89);font:600 1.35em/1 var(--uiFont,system-ui);min-width:30px;min-height:30px;padding:4px;border-radius:7px;cursor:pointer}
+#tourCard #tourSkip:hover{background:var(--pqv-ui-soft,#f2ecff)}
+#tourProgress{height:4px;background:var(--pqv-ui-line,#d6d7e9);border-radius:999px;overflow:hidden;margin:4px 0 10px}
+#tourProgressBar{height:100%;width:0;background:var(--pqv-ui-accent,#7226dc)}
+#tourOverlay.pqvTourStarting #tourCard,#tourOverlay.pqvTourStarting #tourSpotlight{visibility:hidden}
+@media(max-width:760px),(pointer:coarse){#tourCard{padding:12px}#tourCard .tourBtns button,#tourCard #tourSkip{min-height:44px;min-width:44px}}
 </style>
 <script id="pqvProductTourCleanScript">
-/* PQV_PRODUCT_TOUR_CLEAN_V1
-   A single source of truth for the product tour. */
 (function(){
   "use strict";
-  const VERSION="PQV_PRODUCT_TOUR_CLEAN_V1";
-  function byId(id){return document.getElementById(id);}
-  function state(){try{return typeof S!=="undefined"?S:window.S;}catch(_e){return window.S;}}
-  function applyVisibilitySafe(){try{if(typeof applyVisibility==="function")applyVisibility();}catch(_e){}}
-  function setPanels(controlOpen,marksOpen){
-    const st=state();
-    if(st){
-      st.panelPos="right";
-      st.showPanel=!!controlOpen;
-      st.showMarks=!!marksOpen;
-      st.panelCollapsed=false;
-      st.marksCollapsed=false;
-      applyVisibilitySafe();
-      return;
+  const $=id=>document.getElementById(id);
+  const query=selector=>document.querySelector(selector);
+  const panelTitle=id=>`[data-plugin="${id}"] > .pqLinePluginTitle`;
+  const tutorial=[
+    {sel:'[data-welcome-action="tutorial"]',fallback:"#pqvQuickOpen",en:["Get started","Start here at any time. Open → Tutorial at the bottom also starts this guide, even in a maximized view."],ja:["はじめに","ここからいつでも開始できます。最大表示中も、下部の Open → Tutorial からガイドを開けます。"]},
+    {sel:'[data-welcome-action="formats"]',fallback:"#pqvQuickOpen",en:["Open data","Drop BAND, DOS/PDOS, unfolded weights or OpenMX metadata into the viewer. Formats lists inputs; Open or File / Data lets you select and reload files."],ja:["データを開く","BAND、DOS/PDOS、unfolded weights、OpenMX metadata は Viewer 内にドロップできます。Formats で形式、Open・File / Data で読込や再読込を行います。"]},
+    {sel:"#band",fallback:"#dos",sample:true,en:["Band and DOS plots","Mouse wheel zooms; Shift+wheel pans. Drag left-button for rectangle zoom, right-button for pan. Drag the divider to resize; on narrow screens swipe horizontally."],ja:["Band / DOS プロット","ホイールで拡大、Shift+ホイールで移動、左ドラッグで矩形拡大、右ドラッグでパン。仕切りで幅調整、狭幅では横にスワイプできます。"]},
+    {sel:"#pqvQuickView",en:["View tools","Reset zoom/layout or maximize using View. Plot Manager switches between Band + DOS and individual plots."],ja:["View ツール","View からズーム・レイアウトのリセットや最大表示、Plot Manager から Band + DOS・個別表示を選びます。"]},
+    {sel:"#pqvControlPanelIcon",en:["Control Panel","Use this button to open or close the settings. Ctrl/Cmd-click opens its linked separate window."],ja:["Control Panel","このボタンで設定パネルを開閉します。Ctrl/Cmd+クリックで同期する別ウィンドウを開きます。"]},
+    {sel:".pqLauncherInline > header",fallback:".pqNavRail [data-key=quick]",pre:"quick",en:["Quick Access","Choose tiles, or use the left plugin rail (menu reveals names). Customize edits the tile list/order; Done saves in this browser."],ja:["Quick Access","タイルまたは左のアイコン列（メニューで全名称表示）から選びます。Customize で一覧と順番を編集、Done で保存します。"]},
+    {sel:"#pqvSettingsDetail",pre:"quick",en:["Detail level","Use Basic, Advanced or Expert to choose detail. The magnifying glass searches all plugins and settings."],ja:["詳細レベル","Basic・Advanced・Expert で詳細レベルを変更、虫眼鏡ですべての設定項目を検索できます。"]},
+    {sel:panelTitle("series"),plugin:"series",tab:"visibility",en:["Series Manager","Visibility toggles plotted series. The Band and DOS tabs list their respective series for ordering and renaming."],ja:["Series Manager","Visibility で系列の表示を切り替えます。Band と DOS のタブでは、各系列の順番や名前を変更できます。"]},
+    {sel:panelTitle("style"),plugin:"style",tab:"line",en:["Series Style","Select a series, then use Line or Point to adjust its appearance. All combines all tab sections."],ja:["Series Style","系列を選び、Line または Point で線・点の見た目を調整します。All では全タブの項目を確認できます。"]},
+    {sel:panelTitle("unfold"),plugin:"unfold",tab:"source",en:["Unfolded Band","Load unfolded weights, select a source, then configure Map or Scatter, Transform and Sum as needed."],ja:["Unfolded Band","unfolded weights を読み込み、Source を選択して、Map・Scatter・Transform・Sum を必要に応じて設定します。"]},
+    {sel:panelTitle("analysis"),plugin:"analysis",tab:"gap",en:["Analysis","Calculate band gaps, integrate DOS or shift the energy reference. PDOS Sum creates a combined curve from selected PDOS data."],ja:["Analysis","バンドギャップ・DOS 積分・エネルギー基準調整を行います。PDOS Sum は選択した PDOS 系列の和を作ります。"]},
+    {sel:panelTitle("axes"),plugin:"axes",tab:"band",en:["Plot styling","Axes sets ranges and ticks; Grid / Zero lines controls reference lines; Legend / Labels and Appearance control labels, colors and fonts. Use the ? on each plugin for details."],ja:["図の設定","Axes は軸範囲・目盛、Grid / Zero lines は補助線、Legend / Labels と Appearance は凡例・文字・配色の設定です。各プラグインの「？」に詳細があります。"]},
+    {sel:".marksHead",fallback:"#pqvMarksPanelIcon",pre:"marks",en:["Compare marked points","Click plotted points, then open the Marked Points icon to compare coordinates and differences. Ctrl/Cmd-click opens a linked separate window."],ja:["マーク点の比較","図の点をクリックし、Marked Points アイコンから座標や2点の差を確認。Ctrl/Cmd+クリックで同期別ウィンドウを開けます。"]},
+    {sel:"#pqvQuickExport",fallback:"#pqvQuickMore",en:["Export","Use the bottom Export menu (in More tools on narrow screens) to save combined, Band or DOS PNG with the chosen scale, or export a configuration JSON."],ja:["Export","下部の Export メニュー（狭幅時は「>」内）で倍率を指定した PNG（全体・Band・DOS）や設定 JSON を保存します。"]},
+    {sel:"#pqvHeaderShortcuts",en:["Keyboard shortcuts","The keyboard icon opens shortcuts. Press ? to view the shortcut list. Tutorial never alters your input data or plotting settings."],ja:["キーボードショートカット","キーボードアイコンまたは ? で操作一覧を開けます。Tutorial は入力データや描画設定を書き換えません。"]}
+  ];
+  function lang(){return /^ja/i.test(new URLSearchParams(location.search).get("lang")||navigator.language||"")?"ja":"en";}
+  const labels={ja:{exit:"終了",prev:"戻る",next:"次へ",done:"完了",tutorial:"Tutorial"},en:{exit:"Exit",prev:"Back",next:"Next",done:"Done",tutorial:"Tutorial"}};
+  const clip=(n,a,b)=>Math.max(a,Math.min(b,n));
+  function rect(el){
+    if(!el||!el.getClientRects().length)return null;
+    const css=getComputedStyle(el);if(css.display==="none"||css.visibility==="hidden")return null;
+    const b=el.getBoundingClientRect();
+    let left=Math.max(4,b.left-4),right=Math.min(innerWidth-4,b.right+4),top=Math.max(4,b.top-4),bottom=Math.min(innerHeight-4,b.bottom+4);
+    // Restrict the highlight to the visible part of a scrolled panel or plot.
+    for(let p=el.parentElement;p&&p!==document.body;p=p.parentElement){
+      const st=getComputedStyle(p),r=p.getBoundingClientRect();
+      if(/auto|hidden|scroll|clip/.test(st.overflowX)){left=Math.max(left,r.left);right=Math.min(right,r.right);}
+      if(/auto|hidden|scroll|clip/.test(st.overflowY)){top=Math.max(top,r.top);bottom=Math.min(bottom,r.bottom);}
+      if(st.position==="fixed")break;
     }
-    const c=byId("controlPanel"),m=byId("marksPanel");
-    if(c)c.classList.toggle("hidden",!controlOpen);
-    if(m)m.classList.toggle("hidden",!marksOpen);
+    return right>left&&bottom>top?{left,right,top,bottom,width:right-left,height:bottom-top}:null;
   }
-  function closePanels(){setPanels(false,false);}
-  function openControl(){setPanels(true,false);}
-  function openMarks(){setPanels(false,true);}
-  function lang(){return /^ja/i.test((new URLSearchParams(location.search).get("lang")||navigator.language||""))?"ja":"en";}
-  const I18N={
-    ja:{exit:"終了",prev:"戻る",next:"次へ",done:"完了",step:"ステップ",steps:[
-      {sel:"[data-welcome-action=tutorial]",fallback:"#pqvQuickOpen",title:"Tour ボタン",text:"Tour はここから開始します。開始時は Control Panel と Marked points panel を閉じ、必要なステップでだけ開きます。",pre:closePanels},
-      {sel:"#pqvMarksPanelIcon",title:"Selection / Marked points ボタン",text:"通常クリックで Marked points panel を開閉します。Ctrl/Cmd + クリックでリアルタイム同期の別ウィンドウを開きます。",pre:closePanels},
-      {sel:"#pqvControlPanelIcon",title:"Control Panel ボタン",text:"歯車ボタンで Control Panel を開閉します。Ctrl/Cmd + クリックでリアルタイム同期の別ウィンドウを開きます。",pre:closePanels},
-      {sel:"#drop",title:"ファイル読み込み",text:"BAND、DOS、PDOS、unfold、OpenMX input、config JSON をここにドラッグ&ドロップします。",pre:closePanels},
-      {sel:"#plots",title:"プロット領域",text:"Band と DOS を確認します。ホイールズーム、Shift+ホイールパン、左ドラッグ矩形ズーム、右ドラッグパンが使えます。",pre:closePanels},
-      {sel:"#split",fallback:"#wrap",title:"Band / DOS 幅調整",text:"中央の分割バーをドラッグして Band と DOS の幅を調整します。",pre:closePanels},
-      {sel:"#controlPanel",title:"Control Panel",text:"系列、線種、凡例、解析、unfold、Graph Details などを設定します。このステップで Control Panel を開きます。",pre:openControl},
-      {sel:"#vis",box:"grp",title:"Series Visibility",text:"読み込んだ Band/DOS 系列の表示・非表示を切り替えます。",pre:openControl},
-      {sel:"[data-plugin=style]",title:"Series / Line / Point Controls",text:"Target を選び、線色、線幅、線種、点種、凡例テキストなどを編集します。",pre:openControl},
-      {sel:"[data-plugin=analysis]",title:"Analysis",text:"Band gap、DOS/PDOS integration、energy shift、crosshair などの解析機能を操作します。",pre:openControl},
-      {sel:"#marksPanel",title:"Selection / Marked points panel",text:"選択点を一覧表示し、2点の差分を確認できます。このステップで Marked points panel を開きます。",pre:openMarks},
-      {sel:"#pqvQuickExport",title:"設定保存",text:"現在の表示設定を config JSON として保存できます。",pre:closePanels},
-      {sel:"#pqvHeaderShortcuts",title:"Shortcuts",text:"キーボードとマウス操作の一覧を表示します。? キーでも開けます。",pre:closePanels}
-    ]},
-    en:{exit:"Exit",prev:"Back",next:"Next",done:"Done",step:"Step",steps:[
-      {sel:"[data-welcome-action=tutorial]",fallback:"#pqvQuickOpen",title:"Tour button",text:"Start the tour here. The Control Panel and Marked points panel are closed at startup and opened only when their steps need them.",pre:closePanels},
-      {sel:"#pqvMarksPanelIcon",title:"Selection / Marked points button",text:"Click to toggle Marked points. Ctrl/Cmd-click opens a real-time linked popout.",pre:closePanels},
-      {sel:"#pqvControlPanelIcon",title:"Control Panel button",text:"Click the gear button to toggle Control Panel. Ctrl/Cmd-click opens a real-time linked popout.",pre:closePanels},
-      {sel:"#drop",title:"Load files",text:"Drag and drop BAND, DOS, PDOS, unfold, OpenMX input, or config JSON files here.",pre:closePanels},
-      {sel:"#plots",title:"Plot area",text:"Inspect Band and DOS. Use wheel zoom, Shift+wheel pan, left-drag rectangle zoom, and right-drag pan.",pre:closePanels},
-      {sel:"#split",fallback:"#wrap",title:"Resize Band / DOS",text:"Drag the splitter to adjust the relative width of Band and DOS panels.",pre:closePanels},
-      {sel:"#controlPanel",title:"Control Panel",text:"Configure series, styles, legends, analysis, unfold, and Graph Details. The Control Panel opens on this step.",pre:openControl},
-      {sel:"#vis",box:"grp",title:"Series Visibility",text:"Toggle loaded Band/DOS series on and off.",pre:openControl},
-      {sel:"[data-plugin=style]",title:"Series / Line / Point Controls",text:"Select a target and edit line color, width, style, markers, and legend text.",pre:openControl},
-      {sel:"[data-plugin=analysis]",title:"Analysis",text:"Use band gap, DOS/PDOS integration, energy shift, and crosshair tools.",pre:openControl},
-      {sel:"#marksPanel",title:"Selection / Marked points panel",text:"Review selected points and compare two-point differences. Marked points opens on this step.",pre:openMarks},
-      {sel:"#pqvQuickExport",title:"Save settings",text:"Export the current display settings as a config JSON file.",pre:closePanels},
-      {sel:"#pqvHeaderShortcuts",title:"Shortcuts",text:"Open the keyboard and mouse shortcut list. You can also press the ? key.",pre:closePanels}
-    ]}
-  };
-  function tr(){return I18N[lang()]||I18N.en;}
-  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-  function visibleEnough(el){
-    if(!el)return false;
-    const cs=getComputedStyle(el);
-    if(cs.display==="none"||cs.visibility==="hidden")return false;
-    const r=el.getBoundingClientRect();
-    return r.width>0&&r.height>0;
+  function setPanels(control,marks){S.showPanel=!!control;S.showMarks=!!marks;S.panelCollapsed=false;S.marksCollapsed=false;applyVisibility();}
+  function prepare(step){
+    window.pqBandViewport?.toolbar?.close();
+    setPanels(!!(step.plugin||step.pre==="quick"),step.pre==="marks");
+    const shell=window.pqBandShell;
+    if(step.plugin)shell?.open(step.plugin,step.tab);
+    else if(step.pre==="quick")shell?.showQuickAccess();
   }
-  function pick(step){
-    let el=document.querySelector(step.sel);if(el&&el.closest("#controlPanel")&&el.id!=="controlPanel")window.pqBandRevealTarget?.(el);
-    if(!visibleEnough(el)&&step.fallback)el=document.querySelector(step.fallback)||el;
-    return step.box==="grp"&&el?(el.closest(".grp")||el):el;
-  }
-  function makeSteps(){return tr().steps.filter(s=>document.querySelector(s.sel));}
-  function clearTimers(){timers.forEach(t=>clearTimeout(t));timers=[];}
-  function overlay(){return byId("tourOverlay");}
-  function notReady(){}
-  function ready(){const ov=overlay();if(ov)ov.classList.remove("pqvTourStarting");}
-  function labels(){
-    const t=tr();
-    const skip=byId("tourSkip"),prev=byId("tourPrev"),next=byId("tourNext");
-    if(skip)skip.textContent=t.exit;
-    if(prev){prev.textContent=t.prev;prev.disabled=index<=0;}
-    if(next)next.textContent=index>=steps.length-1?t.done:t.next;
-  }
-  function expand(el){
-    if(!el)return;
-    if(el.tagName==="DETAILS")el.open=true;
-    let p=el.parentElement;
-    while(p){
-      if(p.tagName==="DETAILS")p.open=true;
-      if(p.classList&&p.classList.contains("grpCollapsed")){p.classList.remove("grpCollapsed");const b=p.querySelector(".grpToggle");if(b)b.textContent="▼";}
-      if(p.classList&&p.classList.contains("gdSecCollapsed")){p.classList.remove("gdSecCollapsed");const b=p.querySelector(".gdSectionToggle");if(b)b.textContent="▼";}
-      if(p.classList&&p.classList.contains("subgrpCollapsed"))p.classList.remove("subgrpCollapsed");
-      p=p.parentElement;
+  let steps=[],index=0,lastFocus=null,saved=null,timer=0,token=0;
+  function current(){return $("tourOverlay").classList.contains("show");}
+  function anchor(step){
+    const targets=[query(step.sel),step.fallback&&query(step.fallback)].filter(Boolean);
+    for(const el of targets){
+      if(!el.getClientRects().length)continue;
+      if(!rect(el))el.scrollIntoView({block:"nearest",inline:"nearest"});
+      if(rect(el))return el;
     }
+    return null;
   }
-  function placeCard(rect){
-    const card=byId("tourCard"),gap=12;
-    if(!card)return;
-    let left=rect.right+gap,top=rect.top;
-    if(left+card.offsetWidth>innerWidth-8)left=Math.max(8,rect.left-card.offsetWidth-gap);
-    if(top+card.offsetHeight>innerHeight-8)top=Math.max(8,innerHeight-card.offsetHeight-8);
-    card.style.left=clamp(left,8,Math.max(8,innerWidth-card.offsetWidth-8))+"px";
-    card.style.top=clamp(top,8,Math.max(8,innerHeight-card.offsetHeight-8))+"px";
+  function position(r){
+    const card=$("tourCard"),spot=$("tourSpotlight"),gap=10,w=card.offsetWidth,h=card.offsetHeight;
+    const xMax=Math.max(8,innerWidth-w-8),yMax=Math.max(8,innerHeight-h-8);
+    if(!r){spot.style.display="none";$("tourBackdrop").style.background="#21182f75";card.style.left=clip((innerWidth-w)/2,8,xMax)+"px";card.style.top=clip((innerHeight-h)/2,8,yMax)+"px";return;}
+    spot.style.display="";$("tourBackdrop").style.background="";
+    Object.assign(spot.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"});
+    const candidates=[[r.right+gap,r.top],[r.left-w-gap,r.top],[(innerWidth-w)/2,r.bottom+gap],[(innerWidth-w)/2,r.top-h-gap]];
+    const boxes=candidates.map(([x,y])=>[clip(x,8,xMax),clip(y,8,yMax)]);
+    function overlap([x,y]){return Math.max(0,Math.min(x+w,r.right)-Math.max(x,r.left))*Math.max(0,Math.min(y+h,r.bottom)-Math.max(y,r.top));}
+    boxes.sort((a,b)=>overlap(a)-overlap(b));const [x,y]=boxes[0];
+    card.style.left=x+"px";card.style.top=y+"px";
   }
-  function paint(step,el,token){
-    if(token!==renderToken)return;
-    const rect=el&&el.getBoundingClientRect();
-    if(!rect||!rect.width||!rect.height)return;
-    document.querySelectorAll(".tourPulse").forEach(e=>e.classList.remove("tourPulse"));
-    el.classList.add("tourPulse");
-    const spot=byId("tourSpotlight"),pad=8;
-    if(spot){
-      spot.style.left=clamp(rect.left-pad,4,innerWidth-8)+"px";
-      spot.style.top=clamp(rect.top-pad,4,innerHeight-8)+"px";
-      spot.style.width=Math.max(24,Math.min(rect.width+pad*2,innerWidth-8))+"px";
-      spot.style.height=Math.max(24,Math.min(rect.height+pad*2,innerHeight-8))+"px";
-    }
-    const title=byId("tourTitle"),text=byId("tourText"),meta=byId("tourStepMeta"),bar=byId("tourProgressBar");
-    if(title)title.textContent=step.title;
-    if(text)text.textContent=step.text;
-    if(meta)meta.textContent=tr().step+" "+(index+1)+" / "+steps.length;
-    if(bar)bar.style.width=((index+1)/steps.length*100)+"%";
-    labels();
-    placeCard(rect);
-    ready();
+  function paint(step,id){
+    if(id!==token||!current())return;
+    let el=anchor(step);
+    const t=labels[lang()],entry=step[lang()];
+    $("tourTitle").textContent=entry[0];$("tourText").textContent=entry[1];
+    $("tourStepMeta").textContent=t.tutorial+"  •  "+(index+1)+" / "+steps.length;
+    const progress=Math.round((index+1)/steps.length*100);
+    $("tourProgress").setAttribute("aria-valuenow",String(progress));$("tourProgressBar").style.width=progress+"%";
+    $("tourSkip").setAttribute("aria-label",t.exit);$("tourSkip").title=t.exit;$("tourPrev").textContent=t.prev;$("tourPrev").disabled=index===0;
+    $("tourNext").textContent=index===steps.length-1?t.done:t.next;
+    const r=rect(el);if(r&&step.sample&&innerWidth<480){r.bottom=Math.min(r.bottom,r.top+120);r.height=r.bottom-r.top;}
+    position(r);$("tourOverlay").classList.remove("pqvTourStarting");
   }
   function render(){
-    clearTimers();
-    if(!steps.length)return end();
-    index=clamp(index,0,steps.length-1);
-    const token=++renderToken;
-    const step=steps[index];
-    notReady();
-    if(step.pre)step.pre();
-    timers.push(setTimeout(function(){
-      if(token!==renderToken)return;
-      const el=pick(step);
-      if(!el){next();return;}
-      expand(el);
-      el.scrollIntoView({behavior:"auto",block:"center",inline:"center"});
-      requestAnimationFrame(()=>requestAnimationFrame(()=>paint(step,el,token)));
-      timers.push(setTimeout(()=>paint(step,el,token),220));
-    },20));
+    clearTimeout(timer);if(!steps.length)return end();
+    const step=steps[index],id=++token;
+    $("tourOverlay").classList.add("pqvTourStarting");prepare(step);
+    timer=setTimeout(()=>requestAnimationFrame(()=>{paint(step,id);$("tourNext").focus({preventScroll:true});}),100);
   }
   function start(){
+    if(current())return;
+    if(!document.documentElement.classList.contains("pqBandReady"))return;
     lastFocus=document.activeElement;
-    clearTimers();
-    renderToken++;
-    closePanels();
-    steps=makeSteps();
-    index=0;
-    const ov=overlay();
-    if(ov){
-      ov.classList.add("show","pqvTourStarting");
-      ov.setAttribute("aria-hidden","false");
-    }
-    render();
+    const active=query("#controlPanel [data-nav-key][aria-pressed=true]");
+    const tab=query(".pqLinePlugin:not([hidden]) [data-band-tab][aria-pressed=true]");
+    saved={showPanel:S.showPanel,showMarks:S.showMarks,panelCollapsed:S.panelCollapsed,marksCollapsed:S.marksCollapsed,compactTop:S.compactTop,active:active?.dataset.navKey,tab:tab?.dataset.bandTab,quick:query("#controlPanel [data-key=quick][aria-pressed=true]")!==null,detail:Number(query("#pqvSettingsDetail [aria-pressed=true]")?.dataset.pqvDetail||0),scroll:query(".pqShellContent")?.scrollTop||0,plots:$("plots").scrollLeft};
+    steps=tutorial.filter(s=>!s.onlyBoth||(S.layout.plotMode||"both")==="both");
+    index=0;const ov=$("tourOverlay");ov.classList.add("show","pqvTourStarting");ov.setAttribute("aria-hidden","false");render();
   }
   function end(){
-    clearTimers();
-    renderToken++;
-    const ov=overlay();
-    if(ov){
-      ov.classList.remove("show","pqvTourStarting");
-      ov.setAttribute("aria-hidden","true");
+    clearTimeout(timer);++token;const ov=$("tourOverlay");ov.classList.remove("show","pqvTourStarting");ov.setAttribute("aria-hidden","true");
+    if(saved){
+      const {active,tab,quick,detail,scroll,plots,...state}=saved;Object.assign(S,state);applyVisibility();
+      const shell=window.pqBandShell;shell?.applyDetail(detail);
+      if(quick)shell?.showQuickAccess();else if(active)shell?.open(active,tab);
+      requestAnimationFrame(()=>{const pane=query(".pqShellContent");if(pane)pane.scrollTop=scroll;$("plots").scrollLeft=plots;});
+      saved=null;
     }
-    document.querySelectorAll(".tourPulse").forEach(e=>e.classList.remove("tourPulse"));
-    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+    if(lastFocus?.isConnected&&lastFocus.getClientRects().length)lastFocus.focus({preventScroll:true});else $("pqvQuickOpen")?.focus({preventScroll:true});
   }
-  function next(){index>=steps.length-1?end():(index++,render());}
-  function prev(){index=Math.max(0,index-1);render();}
-  function consume(e){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();}
-  function clickHandler(e){
-    const target=e.target;
-    if(!target||!target.closest)return;
-    if(target.closest("#productTourBtn")){consume(e);start();return;}
-    const ov=overlay();
-    if(!ov||!ov.classList.contains("show"))return;
-    if(target.closest("#tourNext")){consume(e);next();return;}
-    if(target.closest("#tourPrev")){consume(e);prev();return;}
-    if(target.closest("#tourSkip")||target.closest("#tourBackdrop")){consume(e);end();return;}
-  }
-  function keyHandler(e){
-    const ov=overlay();
-    if(!ov||!ov.classList.contains("show"))return;
+  function next(){if(index>=steps.length-1)end();else{index++;render();}}
+  function previous(){if(index>0){index--;render();}}
+  const consume=e=>{e.preventDefault();e.stopImmediatePropagation();};
+  document.addEventListener("click",e=>{
+    if(e.target.closest("#productTourBtn")){consume(e);start();return;}
+    if(!current())return;
+    if(e.target.closest("#tourNext")){consume(e);next();}
+    else if(e.target.closest("#tourPrev")){consume(e);previous();}
+    else if(e.target.closest("#tourSkip,#tourBackdrop")){consume(e);end();}
+  },true);
+  document.addEventListener("keydown",e=>{
+    if(!current())return;
     if(e.key==="Escape"){consume(e);end();}
-    else if(e.key==="ArrowRight"||e.key==="Enter"){consume(e);next();}
-    else if(e.key==="ArrowLeft"){consume(e);prev();}
-  }
-  function install(){
-    if(document.documentElement.dataset.pqvProductTourClean)return;
-    document.documentElement.dataset.pqvProductTourClean=VERSION;
-    document.addEventListener("click",clickHandler,true);
-    document.addEventListener("keydown",keyHandler,true);
-    addEventListener("resize",()=>{const ov=overlay();if(ov&&ov.classList.contains("show"))render();});
-    const btn=byId("productTourBtn");
-    if(btn)btn.dataset.pqvProductTourClean=VERSION;
-  }
-  let index=0,steps=[],lastFocus=null,timers=[],renderToken=0;
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});else install();
-  [300,900,1800,3000].forEach(ms=>setTimeout(install,ms));
+    else if(e.key==="ArrowRight"){consume(e);next();}
+    else if(e.key==="ArrowLeft"){consume(e);previous();}
+    else if(e.key==="Tab"){
+      const controls=[...$("tourCard").querySelectorAll("button:not(:disabled)")],i=controls.indexOf(document.activeElement);
+      consume(e);controls[(i+(e.shiftKey?-1:1)+controls.length)%controls.length]?.focus();
+    }else if((e.key==="Enter"||e.key===" ")&&document.activeElement?.closest("#tourCard button"))e.stopImmediatePropagation();
+    else{consume(e);}
+  },true);
+  window.addEventListener("resize",()=>{if(current())render();});
   window.PQVStartProductTour=start;
 })();
 </script>
