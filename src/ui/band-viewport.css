@@ -284,17 +284,33 @@ html[data-pqv-density=touch] #controlPanel .pqBandPlugin .mgrRow button{min-heig
 #marksPanel.pqBandMarks #markList{display:grid;gap:7px;padding:0;background:transparent!important;font-size:inherit!important}
 #marksPanel.pqBandMarks .mi{
  min-width:0;box-sizing:border-box;background:var(--pqv-ui-surface)!important;color:var(--pqv-ui-ink)!important;
- border:1px solid var(--pqv-ui-line);border-radius:7px;padding:6px 8px;margin:0;box-shadow:none;
+ border:1px solid var(--pqv-ui-line);border-radius:7px;padding:4px 6px;margin:0;box-shadow:none;
  font-size:calc(var(--uiFontSize,14px)*.92857);overflow-wrap:anywhere;
 }
 #marksPanel.pqBandMarks .mi.latestMark{border-color:var(--pqv-ui-line);box-shadow:none}
 #marksPanel.pqBandMarks .mi:has(.msel:checked){border-color:var(--pqv-ui-accent);box-shadow:inset 2px 0 var(--pqv-ui-accent)}
+#marksPanel.pqBandMarks .pqMarkCompactRow{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center;
+}
 #marksPanel.pqBandMarks .pqMarkChoice{
- display:flex;flex-wrap:nowrap;align-items:center;gap:5px;width:100%;min-width:0;min-height:var(--pqMarkControl);
- padding:0;margin:0 0 4px;cursor:pointer;font-size:inherit!important;
+ display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,1fr);
+ align-items:center;gap:6px;width:100%;min-width:0;min-height:var(--pqMarkControl);
+ padding:0;margin:0;cursor:pointer;font-size:inherit!important;
 }
 #marksPanel.pqBandMarks .pqMarkChoice input{margin:0;flex:none;accent-color:var(--pqv-ui-accent)}
 #marksPanel.pqBandMarks .pqMarkChoice .dot{width:10px;height:10px;flex:none;margin:0}
+#marksPanel.pqBandMarks .pqMarkCoordinate{display:grid;gap:1px;min-width:0;line-height:1.2;font-variant-numeric:tabular-nums}
+#marksPanel.pqBandMarks .pqMarkAxis{color:var(--pqv-ui-muted);font-size:.82em}
+#marksPanel.pqBandMarks .pqMarkValue{color:var(--pqv-ui-ink);overflow-wrap:anywhere}
+#marksPanel.pqBandMarks .pqMarkDetailToggle{
+ display:grid;place-items:center;width:var(--pqMarkControl);height:var(--pqMarkControl);
+ box-sizing:border-box;padding:0;color:var(--pqv-ui-accent);border:0;border-radius:6px;background:transparent;
+}
+#marksPanel.pqBandMarks .pqMarkDetailToggle:hover{background:var(--pqv-ui-soft)}
+#marksPanel.pqBandMarks .pqMarkDetailToggle[aria-expanded=true] svg{transform:rotate(90deg)}
+#marksPanel.pqBandMarks .pqMarkDetails[hidden]{display:none!important}
+#marksPanel.pqBandMarks .pqMarkDetails{border-top:1px solid var(--pqv-ui-line);margin-top:5px;padding:6px 2px 2px}
+#marksPanel.pqBandMarks .pqMarkDetailsHead{display:flex;align-items:center;gap:6px;margin-bottom:6px}
 #marksPanel.pqBandMarks .pqMarkName{min-width:0;overflow-wrap:anywhere;flex:1;font-weight:650}
 #marksPanel.pqBandMarks .latestBadge{
  margin:0;flex:none;padding:2px 6px;border:0;border-radius:6px;background:var(--pqv-ui-soft);

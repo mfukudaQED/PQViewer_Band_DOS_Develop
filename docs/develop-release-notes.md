@@ -19,3 +19,4 @@ This is a development candidate, not a Stable release. The previous public commi
 - Match the 3DXR and Line automatic desktop/touch density detection; use font-relative desktop input and tab heights while retaining touch targets.
 - Replace the incomplete Jost title subset with the shared Jost Bold ASCII subset, covering every character in PQViewer Band/DOS.
 - Align the Marked Points panel with the shared inspector: compact sort control, two-point difference group, readable point cards, selection and latest indicators, and responsive density. Retain all ordinary and unfolded point fields and existing comparison/sort semantics.
+- Default Marked Points to compact coordinate rows; disclose metadata and unfolded weights per point without altering numeric precision or comparison order.
