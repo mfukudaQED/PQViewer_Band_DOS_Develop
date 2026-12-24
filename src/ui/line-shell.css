@@ -28,7 +28,7 @@ body:has(#themePreset option[value="dark"]:checked){--pqv-ui-ink:#f3eef8;--pqv-u
 #controlPanel .pqShellContent .grp{margin:0;padding:6px;background:white!important;color:var(--pqv-ui-ink);border:1px solid var(--line);border-radius:10px}
 #controlPanel .pqShellContent .grp h4{margin:0 0 6px;padding:2px;display:flex;align-items:center;gap:7px;min-height:30px;font-size:calc(var(--uiFontSize,14px)*1.05);border-bottom:1px solid var(--line)}
 #controlPanel .pqShellContent .grp h4 .helpBtn{margin-left:auto;min-width:26px;height:26px;border:0;background:#eee5ff;color:#7226dc;border-radius:7px}
-#controlPanel .pqShellContent .grp :is(input:not([type=checkbox]):not([type=range]),select,button){min-height:2em;box-sizing:border-box;border-color:#c9cce2}
+#controlPanel .pqShellContent .grp :is(input:not([type=checkbox]):not([type=range]),select,button){min-height:calc(var(--uiFontSize,14px)*2);box-sizing:border-box;border-color:#c9cce2}
 #controlPanel .pqShellContent .subgrp{background:#fff;border-color:var(--line)}
 #controlPanel .pqShellContent .grp .grpToggle{color:#7226dc}
 #controlPanel .pqShellContent .grp button,#controlPanel .pqShellContent .grp label{font-size:calc(var(--uiFontSize,14px)*.92857)}
@@ -151,18 +151,12 @@ body[data-theme=dark] #controlPanel .pqStatusMessage.pqStatusMessageError{backgr
  #main.mainBottom #controlPanel.panel[open]{width:auto;height:auto}
  #controlPanel .pqNavHost{max-width:48px;flex-basis:48px}
  #main #controlPanel.panel .pqNavRail:not([data-show-names]){width:48px}
- #controlPanel .pqNavRail button{min-height:44px}
- #controlPanel .pqShellContent .grp :is(input:not([type=checkbox]):not([type=range]),select,button){min-height:44px}
- #controlPanel .pqShellContent .grp h4 .helpBtn{min-width:44px;min-height:44px}
- #main #controlPanel.panel.pqModern[open]>summary>#controlSearchToggle{width:44px;height:44px}
- #main #controlPanel.panel.pqModern[open]>summary #pqvSettingsDetail button{min-height:44px}
 }
-@media(pointer:coarse){
- #controlPanel .pqNavRail button{min-height:44px}
- #controlPanel #controlSearchToggle,#controlPanel #controlSearchClear,
- #controlPanel .pqShellContent .grp h4 .helpBtn{min-width:44px;min-height:44px}
- #controlPanel .pqShellContent .grp :is(input:not([type=checkbox]):not([type=range]),select,button){min-height:44px}
-}
+html[data-pqv-density=touch] #controlPanel .pqNavRail button{min-height:44px}
+html[data-pqv-density=touch] #controlPanel #controlSearchToggle,
+html[data-pqv-density=touch] #controlPanel #controlSearchClear,
+html[data-pqv-density=touch] #controlPanel .pqShellContent .grp h4 .helpBtn{min-width:44px;min-height:44px}
+html[data-pqv-density=touch] #controlPanel .pqShellContent .grp :is(input:not([type=checkbox]):not([type=range]),select,button){min-height:44px}
 /* Use the same theme tokens for inspector and launcher while plot colors remain
    controlled by the legacy scientific configuration. */
 body:has(#themePreset option[value="dark"]:checked) #main #controlPanel.panel {border-color:var(--pqv-ui-line)!important}
@@ -184,9 +178,11 @@ body:has(#themePreset option[value="dark"]:checked) .pqLauncherFace[data-l-tone=
 body:has(#themePreset option[value="dark"]:checked) .pqLauncher [data-l-action=done]{color:#19172c}
 body:has(#themePreset option[value="dark"]:checked) .pqLauncher [data-l-action=done]:hover{background:#c8acf9}
 
-@media(pointer:coarse){
- #controlPanel .pqLauncherInline [data-l-inline-close],.pqLauncher [data-l-action=close]{min-width:44px;min-height:44px}
- #controlPanel.pqModern #pqvSearchResults [role=option]{min-height:44px}
- #controlPanel.pqModern #controlSearchBox .controlSearchLabel{min-height:44px}
- #main #controlPanel.panel.pqModern[open]>summary #pqvSettingsDetail button{min-width:44px}
-}
+html[data-pqv-density=touch] #controlPanel .pqLauncherInline [data-l-inline-close],
+html[data-pqv-density=touch] .pqLauncher [data-l-action=close]{min-width:44px;min-height:44px}
+html[data-pqv-density=touch] #controlPanel.pqModern #pqvSearchResults [role=option]{min-height:44px}
+html[data-pqv-density=touch] #controlPanel.pqModern #controlSearchBox .controlSearchLabel{min-height:44px}
+html[data-pqv-density=touch] #main #controlPanel.panel.pqModern[open]>summary #pqvSettingsDetail button{min-width:44px}
+
+html[data-pqv-density=touch] #main #controlPanel.panel.pqModern[open]>summary>#controlSearchToggle{width:44px;height:44px}
+html[data-pqv-density=touch] #main #controlPanel.panel.pqModern[open]>summary #pqvSettingsDetail button{min-height:44px}

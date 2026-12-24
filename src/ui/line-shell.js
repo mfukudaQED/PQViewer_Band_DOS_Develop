@@ -34,6 +34,12 @@ Object.assign(marks,{file:marks["file-data"],plot:marks.panel,series:"M3 5h18M3 
 export function mountLineShell({panel, entries}) {
   if(!panel || !entries?.length) throw new Error("Line panels are required before mounting the shell");
   const doc=panel.ownerDocument, win=doc.defaultView;
+  const touchQuery=win.matchMedia("(max-width: 759px) and (pointer: coarse)");
+  const fineQuery=win.matchMedia("(any-pointer: fine)");
+  const syncDensity=()=>{doc.documentElement.dataset.pqvDensity=touchQuery.matches&&!fineQuery.matches?"touch":"compact";};
+  syncDensity();
+  for(const query of [touchQuery,fineQuery])query.addEventListener("change",syncDensity);
+
   const el=(tag,cls,text)=>{const node=doc.createElement(tag);if(cls)node.className=cls;if(text!=null)node.textContent=text;return node;};
   const entryMap=new Map(entries.map(e=>[e.id,e]));
   const summary=panel.querySelector("summary");

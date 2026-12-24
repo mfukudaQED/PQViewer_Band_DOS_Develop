@@ -50,10 +50,8 @@
 #controlPanel .pqGridPanel .pqFramedFieldset>label>input[type=color]{
  justify-self:end;width:3em;height:2.05em;padding:3px
 }
-@media(pointer:coarse){
- #controlPanel .pqFramedVisibilityRow>label{min-height:40px}
- #controlPanel .pqGridPanel .pqFramedFieldset>label>input[type=color]{min-height:44px}
-}
+html[data-pqv-density=touch] #controlPanel .pqFramedVisibilityRow>label{min-height:40px}
+html[data-pqv-density=touch] #controlPanel .pqGridPanel .pqFramedFieldset>label>input[type=color]{min-height:44px}
 
 /* Distinguish major boundaries from closed functional group legends. */
 #controlPanel .pqFramedInspector .pqFramedMajor{padding:0!important;margin:0!important;border:0!important}

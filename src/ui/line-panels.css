@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MPL-2.0 — PQViewer shared inspector conventions. */
 #controlPanel .pqLinePlugin{
  --pqLineFont:var(--uiFontSize,14px);
- --pqLineControl:2em;
+ --pqLineControl:calc(var(--pqLineFont)*2);
  --pqLineGap:calc(var(--pqLineFont)*.38);
  --pqLineStroke:var(--pqv-ui-line,#d6d7e9);
  --pqLineAccent:var(--pqv-ui-accent,#7226dc);
@@ -23,7 +23,7 @@
 }
 #controlPanel .pqLinePluginTitle .helpBtn svg{width:18px;height:18px}
 #controlPanel .pqLinePlugin .pqLineTabs{margin:0 0 7px;min-width:0;display:flex;overflow:visible;}
-#controlPanel .pqLinePlugin .pqLineTabs button{padding:3px 5px!important;flex:1 1 auto;min-width:0;white-space:normal;line-height:1.15;font-size:calc(var(--pqLineFont)*.87)!important;}
+#controlPanel .pqLinePlugin .pqLineTabs button{padding:3px 5px!important;min-height:var(--pqLineControl)!important;flex:1 1 auto;min-width:0;white-space:normal;line-height:1.15;font-size:calc(var(--pqLineFont)*.87)!important;}
 #controlPanel .pqLinePlugin .pqLineTabsWrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;}
 #controlPanel .pqLinePlugin .pqLineCommon{display:grid;gap:var(--pqLineGap);min-width:0;padding-bottom:calc(var(--pqLineFont)*.38);margin-bottom:calc(var(--pqLineFont)*.45);}
 #controlPanel .pqLinePlugin .pqLineCommon:empty{display:none}
@@ -137,15 +137,14 @@
  #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow)>button:nth-of-type(3){grid-column:3;grid-row:2}
  #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow)>span{grid-column:2/-1}
 }
-@media(pointer:coarse){
- #controlPanel .pqLinePlugin{--pqLineControl:max(44px,2em)}
- #controlPanel .pqLinePlugin .pqLineTabs button,#controlPanel .pqLinePlugin .pqLineButtons button{min-height:var(--pqLineControl)}
- #controlPanel .pqLinePlugin .pqLineCheck{min-height:44px;}
- #controlPanel .pqLinePlugin .pqLinePluginTitle .helpBtn{width:44px;height:44px;min-height:44px}
- #controlPanel .pqLinePlugin .pqLineCaption .helpBtn{width:24px;height:24px;min-width:24px!important;min-height:24px!important}
- #controlPanel .pqLinePlugin .stylePickerItem{height:44px}
- .pqLineHelp .pqLineHelpHead button{width:44px;height:44px}
-}
+html[data-pqv-density=touch] #controlPanel .pqLinePlugin{--pqLineControl:max(44px,calc(var(--pqLineFont)*2))}
+html[data-pqv-density=touch] #controlPanel .pqLinePlugin .pqLineTabs button,
+html[data-pqv-density=touch] #controlPanel .pqLinePlugin .pqLineButtons button{min-height:var(--pqLineControl)}
+html[data-pqv-density=touch] #controlPanel .pqLinePlugin .pqLineCheck{min-height:44px;}
+html[data-pqv-density=touch] #controlPanel .pqLinePlugin .pqLinePluginTitle .helpBtn{width:44px;height:44px;min-height:44px}
+html[data-pqv-density=touch] #controlPanel .pqLinePlugin .pqLineCaption .helpBtn{width:24px;height:24px;min-width:24px!important;min-height:24px!important}
+html[data-pqv-density=touch] #controlPanel .pqLinePlugin .stylePickerItem{height:44px}
+html[data-pqv-density=touch] .pqLineHelp .pqLineHelpHead button{width:44px;height:44px}
 
 /* Standalone toggle safety: the shared C1 stylesheet supplies the same
    geometry. Keep the knob visible in every inspector and theme. */
@@ -194,16 +193,14 @@
  #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow):has(>.pqLineListChoice){grid-template-columns:repeat(3,minmax(0,1fr));}
  #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow) .pqLineListChoice{grid-column:1/-1;grid-row:1}
 }
-@media(pointer:coarse){
- #controlPanel .pqLinePlugin .pqLinePluginTitle .helpBtn{
+html[data-pqv-density=touch] #controlPanel .pqLinePlugin .pqLinePluginTitle .helpBtn{
   width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;flex:0 0 44px;
  }
- #controlPanel .pqLinePlugin .pqLineCaption .helpBtn::after{
+html[data-pqv-density=touch] #controlPanel .pqLinePlugin .pqLineCaption .helpBtn::after{
   content:"";position:absolute;inset:-10px;display:block;
  }
- #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow)>button{min-width:44px!important;min-height:44px!important;}
- #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow) .pqLineListChoice>input{width:17px;height:17px;accent-color:var(--pqLineAccent)}
-}
+html[data-pqv-density=touch] #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow)>button{min-width:44px!important;min-height:44px!important;}
+html[data-pqv-density=touch] #controlPanel .pqLinePlugin :is(.plotRow,.seriesRow) .pqLineListChoice>input{width:17px;height:17px;accent-color:var(--pqLineAccent)}
 
 /* Four-tab inspectors need two rows at the smallest handset panel width.
    Keep their words intact rather than shrinking the UI font. */

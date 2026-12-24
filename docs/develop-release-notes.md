@@ -14,3 +14,7 @@ This development candidate brings Band/DOS into the shared PQViewer interface us
 Start the candidate on a local HTTP server to use the shared interface. Physical mobile browsers and native file-handle reload on every browser remain separate acceptance tests.
 
 This is a development candidate, not a Stable release. The previous public commit remains available independently.
+
+## Follow-up UI refinements (2026-12-24)
+- Match the 3DXR and Line automatic desktop/touch density detection; use font-relative desktop input and tab heights while retaining touch targets.
+- Replace the incomplete Jost title subset with the shared Jost Bold ASCII subset, covering every character in PQViewer Band/DOS.

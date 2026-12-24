@@ -1160,7 +1160,7 @@ body{font-family:var(--uiFont)!important;background:#fff}.main.pqvOverlayPanels{
   function srcFor(src,cl,node){const m=node.closest('[data-pqv-source-path]');if(!m)return null;const id=m.getAttribute('data-pqv-source-id');if(id){const e=document.getElementById(id);if(e&&src.contains(e))return e}return nodeByPath(src,m.getAttribute('data-pqv-source-path'))}
   function copyClass(a,b){try{b.className=a.className}catch(_e){try{b.setAttribute('class',a.getAttribute('class')||'')}catch(_e2){}}}
   function copyState(a,b){if(a.className!==undefined&&b.className!==undefined)copyClass(a,b);if(a.style&&b.style)b.style.cssText=a.style.cssText;for(const key of ['aria-pressed','aria-expanded','data-show-names','data-band-active-tab']){if(a.hasAttribute(key))b.setAttribute(key,a.getAttribute(key));else b.removeAttribute(key)}if('hidden'in a&&'hidden'in b)b.hidden=a.hidden;if(a.id==='controlPanel'||a.id==='marksPanel'){b.classList.remove('hidden');b.hidden=false;}if('disabled'in a&&'disabled'in b)b.disabled=a.disabled;if('checked'in a&&'checked'in b)b.checked=a.checked;if('value'in a&&'value'in b&&a.type!=='file'&&b.type!=='file')b.value=a.value;if('selectedIndex'in a&&'selectedIndex'in b)b.selectedIndex=a.selectedIndex;if(a.tagName==='DETAILS'&&b.tagName==='DETAILS')b.open=a.open;const form=/^(INPUT|SELECT|TEXTAREA|BUTTON|OPTION)$/.test(b.tagName);if(!form&&b.children.length===0&&a.textContent!==b.textContent)b.textContent=a.textContent}
-  function sync(src,cl){for(const key of ['--uiFont','--uiFontSize','--uiFontWeight'])cl.ownerDocument.documentElement.style.setProperty(key,document.documentElement.style.getPropertyValue(key));const a=nodes(src),b=nodes(cl),n=Math.min(a.length,b.length);for(let i=0;i<n;i++)copyState(a[i],b[i])}
+  function sync(src,cl){const popDoc=cl.ownerDocument,popWin=popDoc.defaultView;popDoc.documentElement.dataset.pqvDensity=popWin.matchMedia('(max-width: 759px) and (pointer: coarse)').matches&&!popWin.matchMedia('(any-pointer: fine)').matches?'touch':'compact';for(const key of ['--uiFont','--uiFontSize','--uiFontWeight'])popDoc.documentElement.style.setProperty(key,document.documentElement.style.getPropertyValue(key));const a=nodes(src),b=nodes(cl),n=Math.min(a.length,b.length);for(let i=0;i<n;i++)copyState(a[i],b[i])}
   function closeOriginal(kind){const state=st();if(state){if(kind==='control')state.showPanel=false;else state.showMarks=false;state.panelPos='right';apply()}}
   function dispatch(s,n){try{s.dispatchEvent(new Event(n,{bubbles:true,cancelable:true}))}catch(_e){}}
   function openPopout(src,kind){
@@ -1521,7 +1521,8 @@ body:has(#themePreset option[value="dark"]:checked) #tourCard #tourNext{color:#2
 #tourProgress{height:4px;background:var(--pqv-ui-line,#d6d7e9);border-radius:999px;overflow:hidden;margin:4px 0 10px}
 #tourProgressBar{height:100%;width:0;background:var(--pqv-ui-accent,#7226dc)}
 #tourOverlay.pqvTourStarting #tourCard,#tourOverlay.pqvTourStarting #tourSpotlight{visibility:hidden}
-@media(max-width:760px),(pointer:coarse){#tourCard{padding:12px}#tourCard .tourBtns button,#tourCard #tourSkip{min-height:44px;min-width:44px}}
+@media(max-width:760px){#tourCard{padding:12px}}
+html[data-pqv-density=touch] #tourCard .tourBtns button,html[data-pqv-density=touch] #tourCard #tourSkip{min-height:44px;min-width:44px}
 </style>
 <script id="pqvProductTourCleanScript">
 (function(){

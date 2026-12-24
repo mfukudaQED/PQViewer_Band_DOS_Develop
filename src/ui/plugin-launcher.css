@@ -108,6 +108,5 @@
   .pqLauncherColumns[data-l-active=mine]>[data-l-list=available],.pqLauncherColumns h3{display:none}
   .pqLauncher [data-l-hint]{display:none}
 }
-@media (pointer:coarse){
-  .pqLauncher button,#controlPanel .pqLauncherInline header button{min-block-size:44px}
-}
+html[data-pqv-density=touch] .pqLauncher button,
+html[data-pqv-density=touch] #controlPanel .pqLauncherInline header button{min-block-size:44px}
